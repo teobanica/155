@@ -1,0 +1,7 @@
+height counts 42 42 28 14 5 1
+order 9 scalar 7949 ordinary extremal 7941 loss 8
+cyclic side 3 balanced 7949 losses (free axes, fixed axes at special 1 and 2) 8 8 8
+order 16 scalar 48874 ordinary extremal 48838 loss 36
+cyclic side 4 balanced 48874 losses (free axes, fixed axes at special 1 and 2) 36 36 30
+order 25 scalar 185289 ordinary extremal 185193 loss 96
+order 36 scalar 530726 ordinary extremal 530526 loss 200

@@ -1,0 +1,1583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,array,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[titles]{tocloft}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=linkred,
+    urlcolor=urlgreen,
+    pdftitle={Commuting families of Hadamard matrices 7: noncommutative entries},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\setlength{\emergencystretch}{2em}
+
+\raggedbottom
+
+\title{Commuting families of Hadamard matrices\\7: noncommutative entries}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\begin{document}
+\postdisplaypenalty=10000
+\setlength{\extrarowheight}{1.5pt}
+
+\maketitle
+
+\begin{abstract}
+We study commuting families of Hadamard matrices of order $m^2$ obtained by inserting $d$ by $d$ unitaries in a Fourier product. Entries in a common row or column commute. If one table generates $M_d(\mathbb C)$, the largest real dimension is $d\binom m2+d+m-1$. We classify the connected families attaining this bound and determine the cost of generation at every point of an affine torus. We also compute the largest dimensions of cubes and spheres over which a single table generates the algebra of continuous matrix functions. For extremal families with $m\ge3$ and $d\ge2$, the quantum permutation action first differs from the scalar one in tensor degree $6$. Its Hopf image is noncoamenable. At order $9$ we compute the orders of the finite sign examples and the growth of the moments at irrational angles. For the Walsh example we prove convergence of the upper spectral endpoints from the grids of roots of unity to the torus.
+\end{abstract}
+
+\begingroup
+\color{linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\addtolength{\abovedisplayskip}{2pt}
+\addtolength{\belowdisplayskip}{2pt}
+
+\begin{figure}[b]
+\small
+\noindent\textit{2020 Mathematics Subject Classification.} 05B20, 46L05, 20G42.\par
+\noindent\textit{Key words and phrases.} Hadamard matrix, Fourier matrix, quantum permutation group.
+\end{figure}
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Can $2$ commuting Hadamard matrices have entries which do not commute? Replace the complex numbers of modulus $1$ by unitary matrices, and impose commutation on each row and each column. $2$ entries in different rows and different columns may still fail to commute. We would like this to happen even in a large family of Hadamard matrices commuting under ordinary matrix multiplication.
+
+Consider the following table of $2\times 2$ unitaries, where $1$ and $z\in\mathbb T$ stand for scalar matrices. We take
+$$Q=\begin{pmatrix}
+1&1&1\\
+1&A&z\\
+1&z&B
+\end{pmatrix}$$
+Here $A$ is diagonal in the standard basis and $B$ in the Walsh basis. For instance we can take $A=\operatorname{diag}(1,-1)$ and $B$ the interchange of the $2$ coordinates. Then $AB=-BA$. Yet on each row and column of $Q$ the entries commute.
+
+To turn $Q$ into a Hadamard matrix of order $9$, put $w=e^{2\pi i/3}$ and use the signed Fourier product
+$$(H_Q)_{ia,jb}=w^{aj-ib}Q_{ij},\qquad i,a,j,b\in\mathbb Z_3$$
+Each cell of $Q$ gives a $3\times 3$ block. The entries of $H_Q$ are themselves $2\times 2$ unitaries, so that $H_Q/3$ acts on $\mathbb C^{18}$. We can choose the $2$ eigenvalues of $A$, the $2$ eigenvalues of $B$ and the scalar $z$ independently. All the resulting matrices $H_Q$ commute. Thus we have $5$ parameters, as compared with $3$ for a symmetric table of scalars with the same first row and column.
+
+We use the same formula with $m$ in place of $3$, and more generally with the Fourier matrix of any abelian group of order $m$. In this construction both $H_Q/m$ and the matrix obtained by transposing the $m^2\times m^2$ array of its entries are unitary. We use the operator definition of Hadamard matrices from \cite{original}. When the entries commute along each row and column, $H_Q$ is of type III in the terminology of \cite{nc,random}. For scalars the same choice of columns gives the interchange construction of \cite{comm1}. We call a table dephased when its first row and column consist of identity matrices. We count the real parameters in a $C^1$ family of tables for which the matrices $H_Q$ commute. To exclude a reduction to diagonal matrices we ask that the entries at some one parameter value generate the entire coefficient algebra.
+
+\begin{samepage}
+\begin{theoremA}
+For the signed Fourier product with tables of side $m\ge2$ and coefficients generating $M_2(\mathbb C)$ at some point, the largest dimension of a commuting type III family is $m^2+1$. For dephased tables with $m\ge3$ it is $(m-1)^2+1$.
+\end{theoremA}
+\end{samepage}
+
+In size $2$ a nonscalar unitary determines its eigenbasis up to phases and permutations. Thus $2$ nonscalar entries in the same row must be diagonal in the same basis. In size $3$ the matrix $\operatorname{diag}(z,z,w)$ allows every change of basis on the first $2$ coordinates. The argument must now take account of how much of a basis is shared by a row and a column.
+
+\begin{samepage}
+\begin{theoremB}
+In the signed table model of side $m\ge2$ the largest real dimension of a commuting $C^1$ family of type III generating $M_3(\mathbb C)$ at some point is $3\binom m2+m+2$. For dephased tables with $m\ge3$ replace $m$ by $m-1$.
+\end{theoremB}
+\end{samepage}
+
+In arbitrary size we must also control the motion of the eigenspaces. Even with the eigenvalues fixed some of the spectral projections can move. We bound the dimension of this motion along an entire row, and count the independent eigenvalues by intersecting the abelian algebras generated by the rows and columns.
+
+\begin{samepage}
+\begin{theoremC}
+For $m,d\ge2$ the largest real dimension of a commuting $C^1$ family of type III in the signed table model of side $m$ generating $M_d(\mathbb C)$ at some point is $d\binom m2+d+m-1$. The dephased maximum for $m\ge3$ is obtained by replacing $m$ by $m-1$.
+\end{theoremC}
+\end{samepage}
+
+Here is one way of reading the answer. Without the generation condition one could take a diagonal unitary for every unordered pair of indices, including the $m$ diagonal cells. This gives $d\binom{m+1}{2}$ parameters. To generate $M_d(\mathbb C)$ we have to give up exactly $(m-1)(d-1)$ of them. One way to do this is to change the basis on a single diagonal cell and make the other $m-1$ entries of that row and their transposes scalar.
+
+At equality the motion of the spectral projections disappears. Every diagonal cell has simple spectrum on a dense open set. The connected families attaining the bound are open subsets of explicit products of tori. For $m\ge3$ we describe the possible diagonal algebras by a tree on $d$ vertices with its edges colored by the $m$ indices.
+
+There are $2$ other ways to ask the dimension question. The first is to insist on a compact torus and generation at every point. For instance the $5$-torus above loses generation when $A$ becomes scalar. Can we remove these bad points by fixing a few phase ratios? We study translates of subtori in the simultaneous eigenvalue coordinates of the commuting Hadamard matrices. The maximum drops by one in side $m\ge3$ without prescribed axes, but for side $2$ it drops from $2d+1$ to $d+1$.
+
+The second question is about generating a whole algebra of matrix functions. Here the variable in the base space plays a different role. We want one table of continuous matrix functions whose entries generate all continuous matrix functions. Its values at different points of the base need not give commuting Hadamard matrices. The question is motivated by the fact that once an infinite dimensional algebra admits one generating table we can construct commuting families of arbitrarily large dimension over it.
+
+\begin{samepage}
+\begin{theoremD}
+Let $m,d\ge2$. The largest dimension of a cube $X$ for which $C(X,M_d(\mathbb C))$ admits a generating type III table of side $m$ is
+$$D_{m,d}=(m-1)d^2+m(m-1)+1+(d-1)(m-2)(m-d-1)_+$$
+where $x_+=\max(x,0)$. For a sphere the largest dimension is $D_{m,d}-1$.
+\end{theoremD}
+\end{samepage}
+
+There are $2$ competing constructions here. Put arbitrary unitaries on the diagonal, with scalar phases elsewhere. Or diagonalize a whole square of side $m-1$ in the same basis and use a different basis at the opposite corner. At $m=d+1$ these very different tables give the same number of parameters.
+
+Finally let us go back to the order $9$ example. Dividing the rows of a Hadamard matrix by one another and taking range projections gives a quantum permutation action. How soon can its fixed vectors tell whether $A,B$ are diagonal in the same basis? In degrees up to $5$ the fixed spaces agree. In degree $6$ their dimensions are $7949$ for a common basis and $7941$ for different bases. The difference of $8$ has a simple explanation involving walks on a bipartite graph.
+
+\begin{samepage}
+\begin{theoremE}
+Let $m\ge3$, $d\ge2$ and take a connected commuting family attaining the dimension bound of Theorem C without fixed axes. Let $c_k$ be the dimension of the fixed space in tensor degree $k$ for the associated row action, and $c_k^0$ the corresponding number for independent symmetric scalar phases. Then the fixed spaces agree through degree $5$ and
+$$c_6^0-c_6=2(m-1)^2(m-2),\qquad \lim_{k\to\infty}c_k^{1/k}\le\sqrt{m^4-4+2\sqrt3}<m^2$$
+so the Hopf image is noncoamenable. The growth estimate also holds for families attaining the dephased bound.
+\end{theoremE}
+\end{samepage}
+
+If we keep only signs in the initial Walsh example, the $32$ tables together give a finite quantum group of order $73728$. Allowing cube roots instead gives a noncoamenable quantum group. For fourth roots the group is finite again. Nevertheless the top of the spectrum of the character on the grids converges to the corresponding value on the torus, with error $O((\log q)/q)$ at level $q$.
+
+The paper is organized as follows. Sections 1-3 describe the signed product and settle the case of $2$ by $2$ coefficients. Sections 4-6 pass from size $3$ to the general dimension bound and its equality case. Section 7 studies generation at one point and on a whole torus. Sections 8-9 deal with infinite dimensional algebras, cubes and spheres. Section 10 computes the first difference between the fixed spaces. Section 11 relates their growth to random walks and treats the finite grids. Section 12 gives the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{The signed Fourier product}
+
+Over the complex numbers a Hadamard matrix is a square matrix with entries on the unit circle and orthogonal rows. With operators as entries, the distinction between multiplying on the left and multiplying on the right appears already when we divide $2$ rows.
+
+Let $A$ be a unital $C^*$-algebra, with unitary group $U(A)$. We write $H^t$ for the interchange of the $2$ matrix indices without any operation on the entries. For instance, take $A=M_d(\mathbb C)$. Then $H^t$ exchanges the positions of the $d$ by $d$ blocks but leaves each block intact. In particular transposition alone need not reverse products.
+
+\begin{samepage}
+\begin{definition}
+A type III Hadamard matrix of order $N$ over $A$ has entries in $U(A)$, both $H/\sqrt N$ and $H^t/\sqrt N$ are unitary in $M_N(A)$, and entries in a common row or column commute.
+\end{definition}
+\end{samepage}
+
+For scalar Hadamard matrices one can divide row $i$ by row $j$ entry by entry. With unitary entries we have to choose on which side to multiply by the inverse. The last condition in our definition says that the $2$ quotient vectors of \cite{nc} agree, for both $H$ and $H^t$. Indeed $H_{ia}H_{ja}^*=H_{ja}^*H_{ia}$ is equivalent to commutation in column $a$. The conditions of types I and II concern the magic relations and equality of the corresponding projections. We keep the stronger vector condition. For the related block unitary matrices arising from mutually unbiased measurements see \cite{fkn}.
+
+For a family $(H_x)_{x\in X}$ we impose in addition
+$$H_xH_y=H_yH_x,\qquad x,y\in X$$
+This compares different matrices. It makes no entrywise assertion about coefficients coming from $2$ different parameters. For scalar examples coming from totally isotropic subgroups see \cite{eigen}. Finally we say that the coefficients are full at $x$ when the unital $C^*$-algebra generated by all the entries at this one point is $A$. Fullness at one point implies fullness on an open neighborhood for $A=M_d(\mathbb C)$, by keeping a basis of words in the entries and their adjoints.
+
+\subsection*{The phase table}
+
+Take the Fourier matrix $F_G$ of a finite abelian group $G$ of order $m$. We index the characters by the elements of $G$ so that $F_G$ is symmetric, and write $\beta(a,b)=(F_G)_{ab}$. Thus $\beta(a,b+c)=\beta(a,b)\beta(a,c)$ and $\beta(a,b)=\beta(b,a)$. On $\mathbb Z_m$ take $\beta(a,b)=w^{ab}$ with $w=e^{2\pi i/m}$. Tensoring these matrices gives such a choice for any product of cyclic groups.
+
+Let $Q=(Q_{ij})$ be an $m$ by $m$ table of unitaries in $A$, with rows and columns indexed by $G$. Set
+$$(H_Q)_{ia,jb}=\beta(a,j)\overline{\beta(i,b)}Q_{ij},\qquad U_Q=\frac{H_Q}{m}$$
+This is the operator Fourier product considered in \cite{random}, after a fixed choice of columns. All table entries are recovered by putting $a=b=0$. For scalar entries $H_Q$ is obtained from the right Di\c t\u a deformation $F_G\otimes_Q F_G$ \cite{dit} by taking as column $(j,b)$ the column $(-b,j)$ of this product.
+
+\begin{samepage}
+\begin{proposition}
+Both $U_Q$ and $U_Q^t$ are unitary for every table of unitaries. The type III condition holds exactly when entries of $Q$ on the same row or column commute.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+For $2$ rows $(i,a),(k,c)$ the corresponding entry of the Gram matrix is
+$$(H_QH_Q^*)_{ia,kc}=\sum_j\beta(a-c,j)Q_{ij}Q_{kj}^*\sum_b\beta(k-i,b)$$
+The inner sum vanishes unless $i=k$, when it equals $m$. We then have $Q_{ij}Q_{ij}^*=1$, so the remaining sum gives $m$ times the indicator of $a=c$. Reversing the order of the $2$ operator entries leaves $Q_{ij}^*Q_{ij}=1$ instead. For columns, summing first over $a$ forces the $2$ outer labels to agree. These $4$ calculations give both unitarities. Finally the scalar factors do not affect commutation along a row or column, and $Q$ occurs as a submatrix of $H_Q$.
+\end{proof}
+
+All dimensions below are real dimensions of embedded $C^1$ submanifolds in the finite dimensional matrix case. The map $Q\to H_Q$ and its inverse on the image are restrictions of linear maps. We may thus compute the dimension on the table.
+
+\subsection*{The interchange of 2 indices}
+
+The condition $H_QH_R=H_RH_Q$ compares $2$ matrices of order $m^2$. A Fourier change of basis reduces it to $m^2$ individual equalities in $A$. Let $A$ act faithfully on a Hilbert space $K$. On the scalar space use the orthonormal basis
+$$\xi_{st}(i,a)=\frac{1}{\sqrt m}\mathbf{1}_{i=s}\beta(a,t),\qquad s,t\in G$$
+This is just the Fourier basis in the second coordinate, keeping the first coordinate unchanged.
+
+\begin{samepage}
+\begin{theorem}\label{table-test}
+For arbitrary tables $Q,R$ we have $U_QU_R=U_RU_Q$ if and only if
+$$Q_{ij}R_{ji}=R_{ij}Q_{ji}$$
+for all $i,j\in G$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For $v\in K$, the input $\xi_{st}\otimes v$ has first coordinate $s$, so in the matrix product only $j=s$ occurs. The sum over $b$ is $\sum_b\beta(t-i,b)$, forcing $i=t$. This gives
+$$U_Q(\xi_{st}\otimes v)=\xi_{ts}\otimes Q_{ts}v$$
+Hence the $2$ products act on the summand indexed by $(i,j)$ as $Q_{ij}R_{ji}$ and $R_{ij}Q_{ji}$, respectively. Faithfulness gives the equivalence.
+
+In particular, on the $2$ summands corresponding to $(i,j)$ and $(j,i)$ for $i\ne j$ the matrices take the form
+$$\begin{pmatrix}0&Q_{ij}\\Q_{ji}&0\end{pmatrix},\qquad \begin{pmatrix}0&R_{ij}\\R_{ji}&0\end{pmatrix}$$
+Multiplying these block matrices in the $2$ orders gives the $2$ orientations of the test.
+\end{proof}
+
+Here is an example where the eigenvalues of the entries stay fixed. For $m=d=2$ let $J$ interchange the $2$ coordinate vectors, put $X_t=\operatorname{diag}(e^{it},e^{-it})$ and take
+$$Q_t=\begin{pmatrix}I&JX_t\\X_tJ&I\end{pmatrix}$$
+Both off-diagonal entries are self-adjoint unitaries of trace zero. Their eigenvalues are $1,-1$ but their eigenspaces move with $t$. The test above holds since $(JX_t)(X_sJ)=JX_{t+s}J$ and $(X_tJ)(JX_s)=X_{t+s}$. Moreover the product of the $2$ entries in the lower-left and upper-right positions, in this order, is $X_{2t}$. When $\sin(2t)\ne0$ its spectral projections give the coordinate projections, and either off-diagonal entry then gives the remaining matrix units up to scalar multiples. Thus the entries generate $M_2(\mathbb C)$ at these points.
+
+We refer to $(i,i)$ as a loop, and to $(i,j),(j,i)$ with $i\ne j$ as an opposite pair. If we include the simplest table in our family the test takes the following form.
+
+\begin{samepage}
+\begin{corollary}
+If the all-identity table belongs to the family, every table is symmetric. For symmetric tables ordinary commutation is equivalent to pairwise commutation of all values taken by each individual cell.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Put $R_{ij}=1$ in the criterion. For symmetric tables the $2$ opposite cells coincide and the criterion becomes the stated commutation relation.
+\end{proof}
+
+$2$ different cells on disjoint lines can now generate a full matrix algebra. For example take a table of side $2$ with scalar off-diagonal entries equal and put the $2$ diagonal entries in different maximal abelian algebras of $M_2(\mathbb C)$. Dephasing would remove one of these $2$ entries.
+
+\section{Opposite cells and the size 2 bound}
+
+Suppose the family contains no all-identity table. In the scalar case Theorem~\ref{table-test} still makes the ratio of $2$ opposite entries constant. For operator entries a quotient on one side of the diagonal must be compared with a quotient on the other side, taking care with the order of the factors.
+
+\begin{samepage}
+\begin{lemma}
+For a family of tables $(Q_x)_{x\in X}$ choose a reference point $o\in X$. For $i\ne j$ put $B_x=(Q_x)_{ij}$ and $C_x=(Q_x)_{ji}$. Commutation on these $2$ cells is equivalent to
+$$B_x=B_o X_x,\qquad C_x=X_x C_o$$
+where $X_o=1$ and the $X_x$ are commuting unitaries commuting also with $C_oB_o$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Use $B_xC_o=B_oC_x$ to obtain $X_x=B_o^*B_x=C_xC_o^*$. The equation in the other direction gives commutation with $C_oB_o$. Substitution in $B_xC_y=B_yC_x$ gives $X_xX_y=X_yX_x$. These identities imply the remaining equation $C_xB_y=C_yB_x$ and prove the converse.
+\end{proof}
+
+\begin{samepage}
+\begin{proposition}
+For coefficients in $M_d(\mathbb C)$ every commuting $C^1$ family of signed tables has dimension at most $dm(m+1)/2$. An unordered pair for which either orientation stays scalar on an open patch contributes at most one dimension there.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+For each opposite pair, diagonalize the commuting unitaries $X_x$ simultaneously. The basis can depend on the pair, but it does not depend on $x$. This gives a torus of dimension at most $d$. A loop $i=j$ gives the same bound directly by simultaneous diagonalization. Take the product over all unordered pairs, including loops. The family embeds in this product since a single orientation determines the other. In the scalar case take the reference point in the patch. Either formula shows that $X_x$ is then scalar. The same reduction is immediate for a scalar loop.
+\end{proof}
+
+This bound is attained if no fullness condition is imposed. Take independent diagonal unitaries for all unordered pairs, in a single fixed basis, and use symmetric tables. In particular for $d=1$ we recover the dimension of the scalar symmetric table.
+
+\subsection*{The graph of nonscalar cells}
+
+Until Section 4 the entries are $2\times 2$ unitaries. A nonscalar unitary has $2$ different eigenvalues, and hence lies in a unique maximal abelian subalgebra, its commutant. $2$ commuting nonscalar unitaries determine the same algebra.
+
+Work on a nonempty open patch where fullness holds and the scalar pattern is constant. Such patches exist inside any open set of full points. Indeed the scalar condition for each cell is closed, and we can successively pass to an open set contained in it or disjoint from it. Mark the unordered pair $\{i,j\}$ if both $Q_{ij}$ and $Q_{ji}$ are nonscalar on the patch. A loop is marked if its entry is nonscalar.
+
+\begin{samepage}
+\begin{lemma}
+At least $m-1$ unordered pairs, counting loops, are unmarked.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Make a graph on the $m$ indices with the marked edges and loops. If fewer than $m-1$ pairs are unmarked the graph is connected, since separating $a$ vertices from the rest costs $a(m-a)\ge m-1$ edges. It also retains at least one loop.
+
+Now take $2$ copies of the vertex set, for rows and columns. For every marked pair draw the edges from row $i$ to column $j$ and from row $j$ to column $i$. The resulting bipartite graph is connected. Indeed paths in the original graph lift with alternating row and column labels, and the loop lets us choose either parity.
+
+At each point of the patch all marked entries must therefore determine the same maximal abelian algebra. Consecutive edges correspond to a common row or column. Every remaining entry commutes with some marked entry on its row. Hence all entries belong to this same algebra, contradicting fullness.
+\end{proof}
+
+The use of both orientations avoids a potential gap here. With just one nonscalar entry per pair the graph on the $2$ copies need not contain the $2$ lifts of a given edge.
+
+\subsection*{The sharp dimension in size 2}
+
+Let $D$ be the algebra of diagonal $2\times 2$ matrices and let $E=WDW^*$ with
+$$W=\frac1{\sqrt2}\begin{pmatrix}
+1&1\\
+1&-1
+\end{pmatrix}$$
+These $2$ algebras generate $M_2(\mathbb C)$. Indeed linear combinations of the $2$ minimal projections of $E$ give the flip, and multiplying it by the diagonal projections gives the off-diagonal matrix units.
+
+\begin{samepage}
+\begin{theorem}\label{size2}
+For $m\ge2$ the maximum dimension of a commuting type III family in the signed table construction with full $2\times 2$ coefficients at some point is $m^2+1$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+On the patch used in the preceding lemma every unmarked pair costs at least one dimension in the opposite-cell bound. The dimension is at most
+$$2\binom{m+1}{2}-(m-1)=m^2+1$$
+For the reverse inequality distinguish one index $v$. On the principal square away from $v$ take independent diagonal unitaries, one for each unordered pair. At $(v,v)$ use an independent unitary in $E$. Use one scalar phase on each pair $\{i,v\}$ with $i\ne v$ and make the table symmetric.
+
+Each row and column lies in one abelian algebra. Every individual cell stays in a fixed abelian algebra as the parameters vary. Theorem~\ref{table-test} gives matrix commutation. Choosing nonscalar values at the distinguished loop and one other loop generates $D$ and $E$. The number of independent parameters is
+$$2\binom m2+2+(m-1)=m^2+1$$
+Each can be recovered in its prescribed basis, so the construction is an embedded torus.
+\end{proof}
+
+There is no requirement that every point be full. Removing the closed locus of nonfull points gives examples of the same dimension which are full everywhere on their domain.
+
+\section{Equality and dephasing}
+
+Suppose we reach $m^2+1$. Each unmarked pair loses at least one of the $2$ possible parameters, and we had to leave at least $m-1$ pairs unmarked. Thus there are exactly $m-1$ omissions. We show that these have to form a single row and its transpose, with the diagonal cell retained.
+
+\begin{samepage}
+\begin{theorem}
+On a full open patch of constant scalar pattern attaining dimension $m^2+1$, one index is separated from all the others by scalar entries in both directions. The $2$ principal squares lie in $2$ distinct fixed maximal abelian algebras. On each unordered pair the $2$ orientations differ by a fixed unitary factor in the corresponding algebra, scalar for crossing pairs. Locally the family is open in the product of the resulting tori.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+There must be exactly $m-1$ unmarked pairs. At least one loop survives. Connectivity of the marked graph would again force commutativity of all the coefficients. To disconnect the graph with just $m-1$ omissions one must delete exactly the cut between a singleton and its complement. Indeed $a(m-a)=m-1$ forces $a=1$ or $m-1$. There are no other omissions, so every loop survives.
+
+Within either principal square the lifted graph is connected. At a fixed point all entries in that square belong to the same maximal abelian algebra. This algebra is fixed throughout the patch, since the values of any one loop commute at different parameters and they are all nonscalar. The $2$ algebras are distinct by fullness. A crossing entry commutes with the loops at its $2$ ends and thus belongs to the scalar intersection of the algebras.
+
+Inside either square the formula of Section 2 now reduces to $C_x=B_xB_o^*C_o$. On a crossing pair it gives a fixed scalar ratio. The resulting product of tori has dimension $m^2+1$, so the inclusion is locally open by the inverse function theorem.
+\end{proof}
+
+The theorem is local in the scalar pattern. A given family can meet the boundary of the full locus. The description does not identify a preferred distinguished index at such a boundary.
+
+\subsection*{Dephasing and order 9}
+
+Here dephasing means setting $Q_{0j}=Q_{i0}=1$. This gives exactly the first row and column condition for $H_Q$ with the origin $(0,0)$. We impose this from the start, because multiplying rows and columns by operators afterward can change both commutation conditions.
+
+\begin{samepage}
+\begin{theorem}
+The dephased maximum for full $2\times 2$ coefficients is $(m-1)^2+1$ if $m\ge3$. At $m=2$ there is no full dephased example in this model.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Delete the $2$ axes. The equations $Q_{ij}R_{ji}=R_{ij}Q_{ji}$ of Theorem~\ref{table-test}, the row and column conditions and the generated algebra reduce to those of the remaining square. The proof of Theorem~\ref{size2} depends only on its size, without requiring that the remaining labels form a subgroup. One cell alone generates an abelian algebra.
+\end{proof}
+
+For $G=\mathbb Z_3$ let $z\in\mathbb T$ and take
+$$Q=\begin{pmatrix}
+1&1&1\\
+1&A&z\\
+1&z&B
+\end{pmatrix},\qquad W=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$$
+Use $4$ more independent phases to write
+$$A=\operatorname{diag}(a_1,a_2),\qquad B=W\operatorname{diag}(b_1,b_2)W^*$$
+The commutator is
+$$AB-BA=\frac{(a_1-a_2)(b_1-b_2)}2\begin{pmatrix}
+0&1\\
+-1&0
+\end{pmatrix}$$
+It is nonzero exactly when both entries are nonscalar. Thus the full locus is open and dense in the $5$-torus. At $a_1=b_1=1$, $a_2=b_2=-1$ the $2$ entries anticommute. With $z=1$ all table entries then have square one, while all entries of the order $9$ Hadamard matrix have $6$th power one. The program \texttt{operators.py} checks this example directly as an $18\times 18$ scalar unitary.
+
+There are $3$ different sizes here. The physical matrix has order $9$, the coefficient algebra has matrix size $2$, and the table has side $3$. The dimension $5$ concerns the table parameters.
+
+\section{The case of size 3}
+
+First let us see how many parameters we can obtain in any size $d\ge2$. Denote by $\Delta_d$ the diagonal algebra and by $E_d$ the algebra of matrices diagonal in the Fourier basis. These generate $M_d(\mathbb C)$, since $E_d$ contains the cyclic shift and $\Delta_d$ contains the point projections. We can therefore arrange for generation by changing basis at just one loop.
+
+\begin{samepage}
+\begin{proposition}
+For $m,d\ge2$ a commuting family in the type III signed model with generically full coefficients in $M_d(\mathbb C)$ exists in dimension
+$$d\left[\binom m2+1\right]+m-1$$
+For $m=2$ this is optimal among symmetric tables.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Use independent unitaries in $\Delta_d$ on the unordered pairs away from a distinguished index $v$, one unitary in $E_d$ at $(v,v)$ and scalar phases on the remaining pairs. Make the table symmetric. A diagonal unitary of simple spectrum generates the entire diagonal algebra. The same holds in the Fourier basis. This proves generic fullness and counting gives the formula.
+
+At side $2$ write the symmetric table as $\left(\begin{smallmatrix}A&C\\ C&B\end{smallmatrix}\right)$. By the line conditions $C$ commutes with both $A$ and $B$. It is scalar at every full point. On a full patch each loop has at most $d$ parameters and the common entry has one. This gives $2d+1$.
+\end{proof}
+
+The loss in Section 2 used uniqueness of the maximal abelian algebra containing a nonscalar unitary. A repeated eigenvalue spoils that argument in higher size. Still, one has a restriction in terms of simple spectra.
+
+\begin{samepage}
+\begin{proposition}
+At a full point the graph formed by the pairs with simple spectrum in both orientations must have at least $m-1$ omissions.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+If there were fewer omissions, connectedness with a loop would propagate a common diagonal algebra exactly as in Section 2. Every simple normal matrix has its diagonal algebra as commutant. This gives the same contradiction.
+\end{proof}
+
+A multiplicity constraint is weaker than being scalar. For example in size $3$ a unitary with multiplicities $2$ and one can still take $2$ independent diagonal phases. For $m\ge2$ the construction above gives
+$$L(m)=3\left[\binom m2+1\right]+m-1$$
+parameters in size $3$. To prove optimality we compare the row and column bases.
+
+\begin{samepage}
+\begin{theorem}\label{size3}
+In the signed table model of side $m\ge2$, the maximum dimension of a commuting $C^1$ family of type III generating $M_3(\mathbb C)$ at some point is $L(m)$. With the first row and column fixed to one it is $L(m-1)$ for $m\ge3$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Choose a nonempty open patch of full points where the number $k_{ij}$ of distinct eigenvalues of each entry is constant. Indeed one can successively maximize each such number on the current patch, since distinct eigenvalues remain separated nearby. Work at a point of the resulting patch.
+
+We first show that the differential projected to one entry has rank at most $k_{ij}$. The cases $1$ and $3$ follow from scalarity and Section 2. For $2$, write $U$ for this entry and $P$ for its double eigenprojection. Along a curve, $P$ and its eigenvalue $\lambda$ are differentiable locally by spectral separation, using the contour projection and $\lambda=\operatorname{Tr}(UP)/2$. Differentiate $UP=\lambda P$ and multiply on the left by $P$. Since $PU=\lambda P$, the terms in $\dot P$ cancel. Thus
+$$P\dot U P=\dot\lambda P,\qquad P U^*\dot U P=\bar\lambda\dot\lambda P$$
+The second matrix is scalar on the $2$-dimensional range of $P$. By Section 2 the logarithmic velocities, divided by $i$, lie in one real diagonal algebra up to fixed unitary conjugacy. If they spanned all $3$ dimensions, the $3$ rank $1$ diagonal projections would all have scalar compressions to $P$. Each compression would have rank at most one, hence would vanish, contradicting their sum $P$. This proves the rank estimate. Either orientation determines the opposite by fixed left and right factors, so the loss from $3$ for an unordered pair is at least the larger of its $2$ losses.
+
+Choose a simultaneous orthonormal eigenbasis $R_i$ for each row and $C_j$ for each column at the given point, viewed as unordered sets of $3$ rays, that is, $1$-dimensional subspaces. Put $\rho=0$ on equal bases, $1$ on different bases sharing a ray, and $2$ on disjoint bases. This is a metric since the only positive values are $1$ and $2$. We have
+$$\rho(R_i,C_j)\le 3-k_{ij}$$
+Indeed simple spectrum forces equality of bases, and a double eigenvalue leaves one distinguished simple eigenray.
+
+There are $2$ disjoint row bases. Otherwise, if all agree they have a common ray. If $2$ different ones share a ray $u$, their other rays give $2$ disjoint orthogonal pairs in $u^\perp$. Any third basis meeting both but missing $u$ would have to choose $2$ orthogonal rays, one from each pair, which is impossible in a plane. Thus again all rows have a common ray, contradicting fullness. The same reasoning gives $2$ disjoint column bases.
+
+Sum the distances first over the $2$ disjoint rows and every column, then over the other rows and the $2$ disjoint columns. The triangle inequality gives a total at least $2m+2(m-2)$. Passing to unordered pairs including loops retains at least half this loss. The tangent map into the product of all entries is injective. Hence
+$$\dim\le 3\binom{m+1}{2}-2(m-1)=L(m)$$
+The construction at the start of this section gives equality. Deleting a fixed first row and column preserves fullness and leaves exactly the same opposite-cell and line conditions. Reinstating them gives the converse.
+\end{proof}
+
+The proof for size $3$ uses a feature of $3$ rays. In size $4$ one may take $3$ bases containing respectively the coordinate pairs $(1,2),(1,3),(2,3)$ and generic rotations in the complementary planes. Each pair of bases meets but there is no common ray. A second difficulty concerns the projected ranks. Let $B_o$ interchange the first $2$ and last $2$ coordinate vectors in pairs, and put
+$$B=B_o X,\qquad C=X B_o,\qquad X=\operatorname{diag}(z_1,z_2,z_3,z_4),\qquad z_1z_2=z_3z_4$$
+These opposite cells satisfy the commutation equations of Section 2. The projection to $B$ has rank $3$ although the only eigenvalues are the $2$ square roots of $z_1z_2$. To handle both difficulties we count intersections of abelian algebras and keep track of the motion of the eigenprojections along an entire row.
+
+\section{The dimension bound in all sizes}
+
+To count eigenvalues in a cell, consider the $2$ abelian algebras generated by its row and its column. The spectral projections of the cell belong to both. Thus if the intersection has dimension $k$, the cell has at most $k$ distinct eigenvalues. We measure the loss from the upper bound $d$ by writing, for unital abelian $*$-subalgebras of $M_d(\mathbb C)$,
+$$r(A_1,\ldots,A_s)=d-\dim_{\mathbb C}(A_1\cap\ldots\cap A_s)$$
+We allow repetitions. Adding one further algebra increases $r$ by the codimension of its intersection with the previous intersection, measured inside the latter. Thus the increase can only go down as the list grows.
+
+For example, consider the diagonal matrices on $\mathbb C^3$ constant on coordinates $1,2$ and those constant on $2,3$. Each algebra separately has dimension $2$. Their intersection consists of the scalars because the $2$ equalities together identify all $3$ coordinates. In the following proof, a graph records these equalities.
+
+\begin{samepage}
+\begin{lemma}\label{forest}
+The inequality
+$$r(A,B)+r(A,C)+r(B,C)\ge 2r(A,B,C)$$
+holds for any $3$ unital abelian $*$-subalgebras of $M_d(\mathbb C)$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+The $3$ pairwise intersections commute with one another, since any $2$ lie in one of the given abelian algebras. Place them in a common maximal diagonal algebra $D$. Replacing each of $A,B,C$ by its intersection with $D$ leaves all the terms of the inequality unchanged.
+
+A unital $*$-subalgebra of $D$ consists of the functions constant on the parts of a partition of $d$ points. Join points in the same part for each of the $3$ partitions, using a different color for each partition. Taking an intersection of algebras amounts to keeping functions constant on the components of the corresponding union of graphs. Thus $r$ counts the edges in a spanning forest of that union. Choose a spanning forest for the $3$ colors together, giving each edge just one of its available colors. Each pair of colors retains a forest in the $2$-color graph, so its $r$ is at least the number of retained edges. Every edge survives twice.
+\end{proof}
+
+We will apply the next estimate to the $m$ row algebras and the $m$ column algebras. The scalar intersection assumption means that no nonscalar matrix is common to all the algebras of a given list.
+
+\begin{samepage}
+\begin{lemma}\label{cross}
+Let $R_1,\ldots,R_m$ and $C_1,\ldots,C_m$ be $2$ lists of unital abelian $*$-subalgebras of $M_d(\mathbb C)$, with $m\ge2$. Then
+$$\sum_{i,j}r(R_i,C_j)\ge 2(m-1)(d-1)$$
+provided the intersection within each list consists of the scalars.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Put $n=d-1$. For the first list let $a_s$ denote the mean of $r$ on $s$ uniformly chosen distinct indices. For $2\le s<m$ apply Lemma~\ref{forest} to the intersection of the first $s-1$ algebras of a random ordering and the next $2$ algebras. Taking expectations gives
+$$2a_{s+1}\le 2a_s+a_2$$
+Consequently $n=a_m\le ma_2/2$, also when $m=2$.
+
+Let $b$ be the mean of $r(R_i,C_j)$, and $u_t$ the mean for $2$ distinct row indices together with $t$ distinct column indices, chosen uniformly and independently between the $2$ lists. We have $u_0=a_2$ and $u_m=n$. Adding columns in random order gives nonincreasing mean increments. Indeed the expected increment of the next column can only increase if we first discard the last column already selected, and exchangeability gives the preceding mean increment. In particular $u_1\ge a_2+(n-a_2)/m$. A second application of Lemma~\ref{forest}, to $2$ rows and one column, gives
+$$b\ge u_1-\frac{a_2}{2}\ge\frac{n}{m}+\left(\frac{1}{2}-\frac{1}{m}\right)a_2\ge\frac{2(m-1)n}{m^2}$$
+Multiplying by $m^2$ proves the assertion.
+\end{proof}
+
+\subsection*{The motion of the eigenprojections}
+
+A tangent vector to the family changes many entries simultaneously. To count it only once we project first onto the diagonal cells, then onto the first opposite pair, then the second, and so on. The increase in rank at each step is the rank on the kernel of all previous projections. Thus we have to estimate the possible velocities of one entry when the earlier entries have zero velocity.
+
+Fix any order of the opposite pairs. For an orientation $(i,j)$ of a pair, write $U=Q_{ij}$. By Section 2, for each orientation there is a fixed diagonal algebra $D_{ij}$ containing every right logarithmic velocity
+$$W_U(v)=\frac{1}{i}U^*dU(v)$$
+Here $v$ is tangent to the parameter manifold, and the velocities are Hermitian. Indeed $B_o X$ gives the diagonal algebra of the $X$'s and $X C_o$ gives its conjugate by $C_o^*$.
+
+We use an open patch of full points where the multiplicities of the eigenvalues are constant for every cell. As in the proof of Theorem~\ref{size3}, we can achieve this by spectral separation, shrinking the patch a finite number of times. We make one further choice. For each $(i,j)$ the subalgebra
+$$D_{ij}\cap\{Q_{ik}:\ (i,k)\text{ occurs earlier in row }i\}'$$
+can be taken constant on the patch, where the prime denotes the commutant and the earlier cells include $Q_{ii}$. Indeed in a fixed diagonal basis a diagonal matrix commutes with an entry precisely when its coordinates agree across every nonzero position of that entry. Each of the finitely many positions can in turn be made identically zero or everywhere nonzero on a smaller nonempty open patch.
+
+At a point of this patch, for an unordered pair $e=\{i,j\}$ let $V_e$ be the kernel of the differential of all earlier entries, including all loops. Denote the number of distinct eigenvalues of $Q_{ij}$ by $k_{ij}$. The velocity of $U=Q_{ij}$ comes from $2$ sources, its eigenvalues and its eigenspaces. Let $S_{ij}$ consist of the matrices $W_U(v)$ for $v\in V_e$ such that all the eigenvalue derivatives of $U$ vanish. These derivatives are taken in local branches, using spectral separation. Thus
+$$\operatorname{rank}_{\mathbb R}(dU|_{V_e})\le k_{ij}+\dim_{\mathbb R}S_{ij}$$
+The second term measures the motion left when the eigenvalues are fixed to first order.
+
+\begin{samepage}
+\begin{lemma}\label{motion}
+For every row $i$ we have
+$$\sum_{j\ne i}\dim_{\mathbb R}S_{ij}\le d-k_{ii}$$
+where $k_{ii}$ counts the distinct eigenvalues of the loop $Q_{ii}$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Every velocity from $V_e$ commutes with the earlier entries of its row. Indeed differentiating the row commutation relations leaves only the derivative of $U$, and $U^*$ itself commutes with those entries. The fixed subalgebra chosen above therefore contains $S_{ij}$. Each element of $S_{ij}$, held fixed as a matrix, commutes with the earlier entries throughout the patch. Differentiating these identities in arbitrary directions shows that it also commutes with all their logarithmic velocities. This proves that the spaces $S_{ij}$ in one row commute pairwise, and each one is internally commuting.
+
+For an eigenprojection $P$ of $U$, differentiation of $UP=\lambda P$ gives $P W_U(v)P=0$ when the corresponding eigenvalue derivative vanishes. In an eigenbasis of $U$ the diagonal blocks of this velocity are therefore zero, whereas a matrix commuting with $U$ has only diagonal blocks. Hence $S_{ij}$ is orthogonal for the trace inner product to every matrix commuting with $U$. In particular it is orthogonal to all the later spaces in the row, since their elements commute with $U$. It is also orthogonal to every spectral projection of the loop $Q_{ii}$, which commutes with $U$.
+
+The spaces in the row and the span of the loop projections thus form an orthogonal direct sum of commuting Hermitian matrices. Simultaneous diagonalization bounds its real dimension by $d$, giving the result.
+\end{proof}
+
+In particular a simple spectrum at the loop leaves no room in its row for a change of eigenspaces with fixed eigenvalues and earlier entries. In general we may have such a change, but the missing eigenvalues on the loop pay for it in the dimension count.
+
+\begin{samepage}
+\begin{theorem}\label{all-sizes}
+For $m,d\ge2$ the maximum real dimension of a commuting $C^1$ family of signed type III tables of side $m$ with coefficients generating $M_d(\mathbb C)$ at some point is
+$$D_d(m)=d\binom{m+1}{2}-(m-1)(d-1)=d\left[\binom m2+1\right]+m-1$$
+For tables dephased on the first row and column it is $D_d(m-1)$ when $m\ge3$. No full dephased example exists for $m=2$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+At a point of the chosen patch take $R_i$ and $C_j$ to be the unital algebras generated by the entries in the corresponding row and column respectively. Both lists have scalar intersection. Indeed a matrix in all row algebras commutes with the entire table, and the same holds for columns. Since the spectral projections of $Q_{ij}$ lie in $R_i\cap C_j$ we have $d-k_{ij}\ge r(R_i,C_j)$. Thus Lemma~\ref{cross} gives
+$$\sum_{i,j}(d-k_{ij})\ge 2(m-1)(d-1)$$
+with both orientations of each pair counted in the sum.
+
+The projection to the loops has rank at most $\sum_i k_{ii}$, since each loop varies in a fixed diagonal algebra with locally fixed eigenvalue multiplicities. Now add the opposite pairs in the prescribed order. At each step the rank increase is the rank on $V_e$ of either orientation alone, since the opposite orientation is determined by fixed left and right multiplications. Bound this increase by the mean of the $2$ orientation bounds above. The final differential is injective, so Lemma~\ref{motion} gives
+$$\begin{aligned}
+\dim\mathcal F
+&\le\sum_i k_{ii}+\frac{1}{2}\sum_{i\ne j}(k_{ij}+\dim_{\mathbb R} S_{ij})\\
+&\le\frac{md}{2}+\frac{1}{2}\sum_{i,j} k_{ij}\\
+&\le d\binom{m+1}{2}-(m-1)(d-1).
+\end{aligned}$$
+Here $\mathcal F$ denotes the family. The symmetric construction of Section 4 attains the bound. Deleting the fixed axes gives the dephased statement as in Section 3.
+\end{proof}
+
+For example, at $m=3$ and $d=2$ the unrestricted count is $2\binom42=12$. Generating $M_2(\mathbb C)$ costs $2$ parameters, leaving $10$. If we fix the first row and column, we work on a square of side $2$ and obtain $5$, as in the example of Section 3.
+
+Consider now several matrix summands. To generate the whole direct sum we have to separate the summands, even those of equal size. We can do this with a single diagonal cell.
+
+\begin{samepage}
+\begin{corollary}
+Let the coefficient algebra be a finite direct sum $\bigoplus_{a=1}^s M_{d_a}(\mathbb C)$. For $m\ge2$ the maximum dimension with fullness at one point is $\sum_a D_{d_a}(m)$, including $D_1(m)=\binom{m+1}{2}$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Pass to a common full patch of constant differential rank in each summand, by successively maximizing the ranks. The constant rank theorem gives local image manifolds in the summands, to which Theorem~\ref{all-sizes} or the scalar bound applies. The joint differential is injective. Conversely use independent extremal tori in the summands and choose the spectra of one loop disjoint across summands, possible by scalar rotations. Functional calculus then recovers all central summand projections, giving fullness wherever the separate tables are full and the spectra remain disjoint.
+\end{proof}
+
+\section{All families attaining the bound}
+
+The bound in the previous section holds for every order in which the opposite pairs are examined. At equality each order must give equality in every intermediate estimate. In particular we may begin with any chosen pair just after the loops. This will rule out changes of eigenspaces at fixed eigenvalues, also called isospectral motion.
+
+\begin{samepage}
+\begin{lemma}\label{nomotion}
+In a full open patch of dimension $D_d(m)$, the points where all loops have simple spectrum are dense.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Inside any nonempty open subset make all the choices of the proof of Theorem~\ref{all-sizes} on one smaller nonempty open patch, simultaneously for all orders of the nonloop pairs. There are only finitely many orders. All the inequalities giving the dimension are equalities, separately for each row of Lemma~\ref{motion}, each pair and each orientation. In particular the eigenvalue derivatives of $U$ on $V_e$ have rank $k_{ij}$, since otherwise the estimate by $k_{ij}+\dim S_{ij}$ would be strict.
+
+Fix $e=\{i,j\}$ and put it first after the loops. Use the orientation $U=Q_{ij}$ and abbreviate $S=S_{ij}$. At our point the real span of the loop projections in row $i$ and all the spaces $S_{ih}$ in that row is the Hermitian part of a maximal diagonal algebra $D$, by equality in Lemma~\ref{motion}. The orthogonal complement of $S$ in this real space is exactly the diagonal commutant of $U$ in $D$, taken on Hermitian matrices. Indeed the loop projections and all later spaces commute with $U$, so $S^\perp$ inside the Hermitian part of $D$ is contained in the commutant. The reverse inclusion inside this real space follows because $S$ is orthogonal to the entire commutant of $U$.
+
+Thus in the basis of $D$ we have a partition into blocks on which the diagonal commutant consists of the block constants. The matrix $U$ preserves the blocks and on any nonsingleton block it is nonscalar. The space $S$ contains all traceless real diagonal matrices supported on that block. Every logarithmic velocity $W_U(v)$ commutes with $S$ by Section 2. Consequently it preserves each nonsingleton block and is diagonal there, since the traceless diagonal matrices distinguish all its sites from one another and from the outside sites.
+
+For example, on a block of size $2$ the traceless diagonal direction is $\operatorname{diag}(1,-1)$. It belongs to $S$, so its expectation on every eigenvector of $U$ is zero by the compression calculation in Section 5. A velocity diagonal on this block can therefore give only its mean as an eigenphase derivative. The same argument applies to a block of any size.
+
+On such a block the derivatives of all eigenvalues occurring there can therefore depend on just the mean of the logarithmic velocity on the block. Indeed the traceless part, extended by zero, belongs to $S$ and has zero compression to each spectral projection of $U$. For any unit eigenvector in the block the expectation of the logarithmic velocity gives the corresponding eigenphase derivative by spectral separation, even for an eigenvalue repeated elsewhere. This makes the derivatives of at least $2$ distinct eigenphases equal for every $v\in V_e$, contradicting rank $k_{ij}$. There are no nonsingleton blocks, so $S=0$.
+
+For any other order the kernel defining $V_e$ is contained in the kernel for this first placement. The corresponding isospectral space is therefore still zero. This holds for each orientation of every pair. Equality in Lemma~\ref{motion} now gives $k_{ii}=d$ in every row.
+\end{proof}
+
+A single point with simple diagonal cells now determines bases for the entire family. Indeed the values of any one loop commute at different parameters. A simple value fixes its eigenlines, so every other value is diagonal on these same lines.
+
+\begin{samepage}
+\begin{theorem}\label{classify}
+For $m,d\ge2$ every connected extremal family in Theorem~\ref{all-sizes} is an open subset of a product torus of the following form. Choose fixed maximal abelian algebras $A_i$ in $M_d(\mathbb C)$ with scalar common intersection and
+$$\sum_{i<j}r(A_i,A_j)=(m-1)(d-1)$$
+Take independent unitaries in $A_i$ at the loops. On each pair $i<j$ take one independent unitary in $A_i\cap A_j$ and multiply it by a fixed unitary in this same intersection for the opposite entry. Conversely these products attain the bound and are generically full.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Choose a full point with simple loops by Lemma~\ref{nomotion}, and let $A_i$ be the commutant of its loop $i$. All loops throughout the family lie in their respective $A_i$ by Theorem~\ref{table-test}. On the open set of simple loops each off-diagonal entry lies in the intersection at its ends, by row and column commutation. The opposite entries there have a fixed ratio by the same table test, comparing with the chosen point. The $A_i$ have scalar intersection since a member of their intersection commutes with every entry at the full point. The sum displayed in the theorem is at least its right hand side by Lemma~\ref{cross} applied twice to the same list, once for each direction. Dimension of the containing product therefore forces equality, and the simple-loop locus is open in that product.
+
+At a limit point of this locus within the family the tangent space is still the tangent space to the same product by $C^1$ continuity. Projection onto the loops is a submersion there onto the product of the unitary groups of the $A_i$. Hence simple loops are dense in a neighborhood, by openness of a submersion and density of simple spectra in each diagonal torus. The closure in the family is thus open as well as closed, proving the claim by connectedness and the inverse function theorem.
+
+Conversely the products satisfy all the relations and have the claimed dimension. Simple loops generate their algebras, which together generate the whole matrix algebra by the scalar commutant condition in finite dimension.
+\end{proof}
+
+For $m=2$ one can take any $2$ maximal abelian algebras with scalar intersection. With at least $3$ indices there is an explicit parametrization of all admissible lists, in which the algebra at an index can change basis on several disjoint blocks.
+
+\begin{samepage}
+\begin{theorem}\label{tree}
+For $m\ge3$ the lists in Theorem~\ref{classify} are obtained as follows, up to common unitary conjugation. Take a tree on $d$ coordinate sites and color each edge by any of the $m$ indices, allowing unused colors. For index $i$ use the connected components of the forest of color $i$, including all its isolated sites. On each component choose a maximal abelian algebra whose intersection with the coordinate diagonals on that component is scalar. Let $A_i$ be the direct sum over these components.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Put $n=d-1$ and use the means $a_s$ in the proof of Lemma~\ref{cross} for the list $(A_i)$. Our equality gives $a_2=2n/m$. Since each increment from size $2$ to size $m$ is at most $a_2/2$ and $a_m=n$, all these increments are $n/m$. In particular for $B_i=\bigcap_{j\ne i} A_j$ we have
+$$p_i=\dim_{\mathbb C} B_i-1,\qquad \sum_i p_i=m(n-a_{m-1})=n$$
+The $B_i$ commute pairwise, since any $2$ are in a third algebra $A_j$. Their sum is direct modulo scalars. Indeed if a sum of elements from the respective $B_i$ is scalar, its $i$th term belongs also to $A_i$ by subtraction, so it is scalar. Thus their linear span has dimension $d$ and is a maximal diagonal algebra $D$ by simultaneous diagonalization.
+
+In the coordinates of $D$, put an edge of color $i$ wherever some matrix in $A_i$ has a nonzero off-diagonal entry. The full graph is connected, since otherwise a nonscalar diagonal would commute with every $A_i$. Diagonals constant on the components of color $i$ are exactly those commuting with $A_i$. They contain all $B_j$ with $j\ne i$, so there are at least $d-p_i$ components. A spanning forest for this color therefore has at most $p_i$ edges. The union of the chosen forests is connected, and the sum of their edge bounds is $d-1$. Thus there are no repeated edges, and the union is a tree. Its $1$-color components are unchanged. Their coordinate projections belong to $A_i$ by maximality, so $A_i$ splits over them and each summand has only scalar coordinate diagonals by connectedness.
+
+Conversely in a colored tree $2$ different colors cannot connect the same $2$ distinct sites, by uniqueness of the path. Hence $A_i\cap A_j$ is diagonal for $i\ne j$, and consists exactly of the functions constant along the edges of both colors. Its codimension relative to $d$ is the number of those edges. Every edge is counted $m-1$ times, and the common intersection is scalar by connectedness. This proves the result.
+\end{proof}
+
+For instance take the following star on $4$ sites. The numbers are sites and the letters are the $3$ colors. For each color rotate the coordinate basis on the plane of the corresponding edge through an angle strictly between $0$ and $\pi/2$.
+\begin{center}
+\begin{picture}(200,74)
+\linethickness{1.1pt}
+{\color{citeblue}\put(100,29){\line(-4,1){80}}\put(60,47){\makebox(0,0){$a$}}}
+{\color{linkred}\put(100,29){\line(0,1){37}}\put(91,48){\makebox(0,0){$b$}}}
+{\color{urlgreen}\put(100,29){\line(4,1){80}}\put(140,47){\makebox(0,0){$c$}}}
+\put(100,29){\circle*{5}}\put(100,17){\makebox(0,0){$1$}}
+\put(20,49){\circle*{5}}\put(9,49){\makebox(0,0){$2$}}
+\put(100,66){\circle*{5}}\put(111,66){\makebox(0,0){$3$}}
+\put(180,49){\circle*{5}}\put(191,49){\makebox(0,0){$4$}}
+\end{picture}
+\end{center}
+The intersection $A_a\cap A_b$ consists of the diagonal matrices with the first $3$ entries equal. Similarly each of the other $2$ intersections has dimension $2$. This gives an equality pattern with $3$ different algebras.
+
+The choices in Theorem~\ref{tree} need not be unique. The following description removes the choice of a tree inside each $1$-color component.
+
+\begin{samepage}
+\begin{corollary}\label{hypertree}
+For $m\ge3$, up to a common unitary conjugation with the table indices fixed, the full containing tori have the following complete data.
+\begin{enumerate}
+\item Keep the $1$-color components of size at least $2$ as colored subsets $B$ of the sites, up to a simultaneous permutation of the sites.
+\item On each such $B$ retain the unordered orthogonal lines of the local algebra, up to a diagonal unitary on $B$, requiring scalar intersection with the coordinate diagonals.
+\item For each $i<j$ retain the oriented ratio of the $2$ entries, a phase on each component for the $2$ colors together, isolated sites included.
+\end{enumerate}
+For fixed colored subsets the dimension of the continuous data modulo conjugation is
+$$\sum_B(h_B-1)^2+d\binom m2-(m-1)(d-1)$$
+where $h_B$ is the size of the component $B$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Recover each $A_i$ from the loop values, hence recover $D$ intrinsically as the span of the intersections omitting one index. A unitary conjugating $2$ such lists normalizes this diagonal algebra. It therefore permutes the coordinate projections and is a product of a permutation matrix and a diagonal unitary. The components are determined by the diagonal projections in $A_i$. The $2$-color components determine the intersections, so the ratios are intrinsic with the indicated site permutations.
+
+The incidence graph on sites and retained components is a tree. Indeed it is connected and $\sum_B(h_B-1)=d-1$ by the tree construction. Thus independent choices of local diagonal conjugations are compatible. Start with one site and extend along the incidence tree, multiplying each new local diagonal by a scalar so that it agrees at the unique previously assigned site. The resulting single diagonal implements all local choices and fixes the ratios. This proves sufficiency as well as necessity.
+
+For a block of size $h$ the space of unordered orthogonal lines has real dimension $h^2-h$. Scalar intersection is an open condition and the effective diagonal torus has dimension $h-1$ with finite stabilizers there. Indeed a connected stabilizer fixes each line, so is scalar before passage to the effective group. This leaves $(h-1)^2$ dimensions. The ratio dimensions sum to the remaining term by Theorem~\ref{classify}, and the remaining permutations are finite.
+\end{proof}
+
+This identifies the containing tori. A particular open subset still has to be specified if one wishes to distinguish restricted parameter domains.
+
+The same classification holds after deleting the fixed axes in the dephased case of Theorem~\ref{all-sizes}. It also applies separately in the summands of a finite direct sum. Indeed the constant rank argument at the end of Section 5 gives product patches at equality, because the ranks must attain their separate bounds and add up to the dimension of the family. Choose a simultaneous point of simple loops on such a patch. The table test fixes the loop algebras and opposite ratios in every summand, and the same submersion argument propagates the description on any connected component containing a full point. In a scalar summand take one phase per unordered pair including loops, with fixed opposite ratios.
+
+\section{Generation at one point and everywhere}
+
+Suppose the entries of a table are all scalar matrices at one point. If they remain scalar throughout the family, we can count one phase for each unordered pair, loops included. But if they need only be scalar at the given point, we may take $d$ independent copies of the scalar construction, making their values agree at that point. The $2$ dimension problems already differ in this example.
+
+Let $\mathcal A$ be a unital $C^*$-algebra, with the norm topology. Fix $m\ge2$ and let $\mathcal F$ be a commuting family of signed type III tables of side $m$, assumed to be an embedded $C^1$ manifold. Write $B_x$ for the unital $C^*$-subalgebra of $\mathcal A$ generated by the entries of the single table at $x$. Can a change of basis inside $\mathcal A$ supply extra parameters when $\dim B_x$ is constant?
+
+\begin{samepage}
+\begin{lemma}\label{locallyfixed}
+On an open set where $\dim_{\mathbb C}B_x$ is finite and constant the concrete subalgebra $B_x$ is locally constant. If all $B_x$ are finite dimensional, such open sets cover a dense open subset, without any uniform bound on the dimensions.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Choose a basis of words in the entries and their adjoints at one point. Their independence persists nearby by continuity, so they give a local $C^1$ frame on a constant dimension patch. Fix a point on this patch, write $B=B_x$ and differentiate in any tangent direction. To detect motion of the subspace itself, only the part of a derivative outside $B$ matters. More precisely, for $b\in B$ choose a differentiable function $y\to b_y\in B_y$ with $b_x=b$. Taking its derivative modulo $B$ gives a well-defined map
+$$\delta:B\to\mathcal A/B$$
+Indeed the difference of $2$ sections vanishes at the point, so its derivative belongs to $B$ by expansion in the frame. We can multiply classes modulo $B$ on either side by elements of $B$. The product rule thus gives $\delta(bc)=b\delta(c)+\delta(b)c$. It is bounded by finite dimensionality of its domain.
+
+Consider $2$ opposite entries $U,V$ at this point, allowing $U=V$ for a loop. Differentiation of the $2$ opposite relations of Theorem~\ref{table-test} with one parameter held fixed gives
+$$W=U^*\delta(U)=\delta(V)V^*,\qquad W(VU)=(VU)W$$
+In fact these follow from $U\delta(V)=\delta(U)V$ and $V\delta(U)=\delta(V)U$. Hence
+$$\delta((VU)^n)=2n W(VU)^n\qquad(n\ge1)$$
+Right multiplication by a unitary in $B$ preserves the quotient norm. The left hand side has norm at most $\|\delta\|$ because $(VU)^n$ is unitary, whereas the norm on the right is $2n\|W\|$. Letting $n$ tend to infinity gives $W=0$. This proves vanishing on the generators, on their adjoints by the inverse rule, and thus on $B$.
+
+The frame derivatives consequently belong to their own span at every point. Along any short path the frame satisfies a linear differential system with continuous coefficients, so its span is constant by uniqueness. Finally the sets where $\dim B_x\le n$ are closed by persistence of every finite independent list of words. In any open set the Baire theorem gives a smaller nonempty open set of bounded dimension if all pointwise algebras are finite dimensional. Choose the maximum dimension there and use persistence once more.
+\end{proof}
+
+For a finite dimensional algebra $B\simeq\bigoplus_a M_{n_a}(\mathbb C)$ put
+$$\Delta_m(B)=\sum_a D_{n_a}(m),\qquad D_n(m)=n\left[\binom m2+1\right]+m-1$$
+Here $m\ge2$. Each abstract summand is counted once regardless of its multiplicity in a representation.
+
+\begin{samepage}
+\begin{theorem}\label{variabletype}
+Let $\mathcal F$ be a commuting $C^1$ family of signed type III tables of side $m\ge2$. Suppose all pointwise algebras $B_x$ are finite dimensional. Then
+$$\dim\mathcal F\le\sup_{x\in\mathcal F}\Delta_m(B_x)$$
+For any prescribed finite dimensional type embedded unitally in $\mathcal A$ the bound is sharp even with that type at every point. At finite equality, a connected family is open in one product torus of the above classification inside a single finite dimensional subalgebra of $\mathcal A$. In particular changing the embedding supplies no extra dimensions.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+On every constant patch from Lemma~\ref{locallyfixed} apply the finite direct sum result in its concrete algebra. Fullness there holds by definition. Conversely a nonempty open patch of full points in the corresponding product attains the bound. This also shows that even a norm manifold modeled initially on a Banach space has finite local dimension on such a patch.
+
+Suppose equality holds and the right hand side is finite. In any nonempty open set we can first fix the concrete algebra on a smaller patch and then successively maximize the differential ranks in its summands. These ranks must all attain their separate bounds, since their sum is at least $\dim\mathcal F$ and at most the assumed maximum. The local images are thus open in their respective tori by Theorem~\ref{classify} for matrix summands and the opposite-cell equations for scalar summands. By equality of dimensions the joint image is locally open in the product. This gives a dense open set of such product patches.
+
+It remains to exclude the possibility that $2$ different products meet at a point where the algebra gets smaller. To compare their tangent spaces, first translate each tangent space to the identity. Use the normalized matrices $U_x$ in $M_{m^2}(\mathcal A)$. They generate a commutative unital $C^*$-algebra by pairwise commutation of unitaries. Inside its real space of self-adjoint elements consider the continuous family of subspaces
+$$L_x=\frac1{i}U_x^*\,dU_x(T_x\mathcal F)$$
+On a product patch each $L_x$ is the real span of a partition of the identity into nonzero orthogonal projections. Indeed an independent phase on a loop acts on the corresponding spectral projection. For a pair the same phase acts in both orientations on the $2$ summands exchanged in Section 1, with the same coefficient projection and fixed ratios. Thus each phase has its own projection, and their sum is the identity.
+
+Distinct subspaces of this form in a single commutative algebra are uniformly separated. All their projections commute, and if $2$ partitions are different, some part of one splits a part of the other. On these $2$ nonzero pieces its projection takes the values $0,1$, while an element of the other span takes the same scalar $c$ on both. The norm of the difference is at least $\max(|c|,|1-c|)\ge1/2$. Thus in the gap metric, taking the larger of the $2$ suprema of distances from unit vectors of one space to the other, these subspaces form a closed discrete set. Continuity, density and connectedness force $L_x$ to be constant. Integrating along paths in the commutative algebra now gives
+$$U_x\in U_o e^{iL_o}$$
+for a point $o$ of a product patch. This is exactly the product torus of that patch, and equality of dimensions gives openness. At special points the algebra generated by one table can still shrink.
+\end{proof}
+
+To see the numerical difference, set $m=2$ and let $B_o$ act as $X\oplus X$ with $X\in M_2(\mathbb C)$. Keeping this representation type throughout gives dimension at most $D_2(2)=5$. Allowing the $2$ copies to vary independently gives dimension $10$, with the same representation type at $o$. We now compute the bound for arbitrary multiplicities.
+
+\begin{samepage}
+\begin{theorem}\label{anchor}
+Let $\mathcal F$ be a commuting $C^1$ family of signed type III tables of side $m\ge2$ in $M_d(\mathbb C)$. Suppose at one point $o$ the generated algebra has the representation type
+$$B_o=\bigoplus_a M_{n_a}(\mathbb C)\otimes I_{h_a},\qquad \sum_a h_a n_a=d$$
+up to unitary conjugation. When only this type is prescribed at a point, the sharp dimension is
+$$\sum_a h_a D_{n_a}(m)=d\binom{m+1}{2}-(m-1)\sum_a h_a(n_a-1)$$
+At equality the component through the point is open in a product torus with one independent factor for each separate copy of each summand.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+There are only finitely many representation types in $M_d$. Every type occurring arbitrarily near $o$ has a conjugate $C$ containing $B_o$, by compactness of the unitary group applied to a sequence approaching $o$. Say $C$ has sizes $q_j$ and multiplicities $l_j$. On restricting the $j$th matrix summand to $B_o$, let $c_{ja}$ count the copies of the defining representation of $M_{n_a}(\mathbb C)$. Count dimensions in that summand, then count the copies in the whole space. This gives
+$$q_j=\sum_a c_{ja}n_a,\qquad h_a=\sum_j l_j c_{ja}$$
+Since $D_n(m)$ is affine in $n$ with positive constant term,
+$$\Delta_m(C)\le\sum_j l_j D_{q_j}(m)\le\sum_a h_a D_{n_a}(m)$$
+Equality requires all $l_j=1$ and every $\sum_a c_{ja}=1$. Apply Theorem~\ref{variabletype} in a small connected neighborhood of $o$ where only the indicated types occur. For sharpness use independent full products in the separate copies, choosing identical constructions and a common full value in the $h_a$ copies at the prescribed point. Distinguish different summands by disjoint loop spectra at that point.
+
+At equality the local containing product has the separate copies just described. Its loops range independently over maximal diagonal algebras in $M_d$, since all $l_j=1$. Use one nearby point with simple loops to fix these algebras on the entire connected component. Their common intersection consists of the independent copy scalars. On the simple-loop locus the opposite ratios are fixed by the table test and all entries belong to the same pair intersections as in this product. Indeed the loop algebras contain the individual copy projections and their intersections split over the copies. The loop submersion argument of Theorem~\ref{classify} now propagates the product to the component.
+\end{proof}
+
+For instance, requiring a simple summand of size at least $p$ at one point, $2\le p\le d$, gives exactly
+$$d\binom{m+1}{2}-(p-1)(m-1)$$
+Use one summand of size $p$ and $d-p$ scalar copies. At $p=2$ this is the sharp bound for a noncommutative table at some point. With no such requirement equality at the unrestricted bound forces a connected family to lie in one fixed diagonal algebra, by Theorem~\ref{anchor}. These results also give the dephased bounds by deleting the fixed axes for $m\ge3$.
+
+\subsection*{Generation on an entire torus}
+
+Consider again the table of side $2$ with scalar off-diagonal entries and loops in the standard and Walsh bases of $\mathbb C^2$. If both loops have distinct eigenvalues, they generate $M_2(\mathbb C)$. As soon as either loop becomes scalar, generation fails. We can keep the $2$ eigenvalues of each loop opposite, leaving one phase on each loop and one for the off-diagonal pair. Can we keep more parameters and still have generation everywhere?
+
+\begin{samepage}
+\begin{definition}
+An affine torus of commuting signed tables is a family parametrized by $t\in\mathbb T^r$ for which the normalized matrices of Section 1 satisfy
+$$U_t=U_1\rho(t)$$
+where $\rho$ is a faithful continuous unitary representation of $\mathbb T^r$ commuting with $U_1$. Here $1$ is the identity of the parameter group.
+\end{definition}
+\end{samepage}
+
+In the interchange basis of Section 1, $U_1^*U_t$ is block diagonal. Its blocks are $(Q_1)_{ij}^*(Q_t)_{ij}$. Thus in the fixed bases of Section 2 the loop eigenvalues are constants times characters, and the eigenvalues of the matrices $X_t$ for the opposite pairs are characters. Conversely these prescriptions give the required representation for a commuting family with distinct parameter values giving distinct tables. Indeed on the reverse orientation the block is a fixed unitary conjugate of $X_t$. In these coordinates an affine torus is simply a translate of a connected closed subgroup.
+
+We first look at a single Fourier basis. Let $G$ be a finite abelian group of order $h\ge2$ and let $V$ have columns $h^{-1/2}(\chi(x))_{x\in G}$ for $\chi\in\widehat G$. With $z\in\mathbb T^{\widehat G}$ put
+$$L_z=V\operatorname{diag}(z_\chi)V^*,\qquad (L_z)_{xy}=\frac1h\sum_{\chi\in\widehat G}z_\chi\chi(x-y)$$
+and let $D$ be the coordinate diagonal algebra. To generate $M_h(\mathbb C)$ together with $D$, the matrix $L_z$ must connect all sites by its nonzero entries, with edges taken in either direction. This is also sufficient, since a diagonal commuting with $L_z$ is constant along each such edge.
+
+\begin{samepage}
+\begin{lemma}\label{blockcost}
+Let $k$ be the least number of generators of $G$. The largest dimension of a translate of a subtorus of $\mathbb T^{\widehat G}$ on which $D$ and $L_z$ generate $M_h(\mathbb C)$ everywhere is $h-k$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Write $\widehat z(x)=\sum_\chi z_\chi\chi(x)$. The sites reached from $0$ form the subgroup generated by the support of $\widehat z$. For a subgroup $K\subset G$, Fourier inversion shows that support in $K$ means precisely that $z$ is constant on cosets of
+$$K^\perp=\{\chi\in\widehat G:\chi(x)=1\text{ for all }x\in K\}$$
+in $\widehat G$. Denote this torus of lists by $W_K$. We must avoid $W_K$ for every proper $K$.
+
+Suppose a translate of a subtorus $H$ of codimension $c$ avoids $W_K$. Then $HW_K$ is a proper subtorus, so some nonzero integer vector $a$ defines a character trivial on both, given by
+$$z^a=\prod_{\chi\in\widehat G}z_\chi^{a_\chi}$$
+in the phase coordinates. Here we use the elementary description of characters of a torus, applied also to the quotient by a subtorus. Triviality on $W_K$ means that the sum of the $a_\chi$ on each coset of $K^\perp$ vanishes, or equivalently that $\widehat a$ vanishes on $K$.
+
+All vectors defining characters trivial on $H$ span a complex space of dimension $c$, since the quotient by $H$ is a torus of dimension $c$. On this space we can choose $c$ Fourier coordinates giving an injective map, by invertibility of the Fourier matrix. If $c<k$, the corresponding $c$ elements of $G$ generate a proper subgroup $K$. No nonzero vector in our space then has Fourier transform vanishing on $K$, a contradiction.
+
+Conversely take a generating list $g_1,\ldots,g_k$. For each $g$ on the list use the vector
+$$a_g(\chi)=\sum_{\langle x\rangle=\langle g\rangle}\chi(x)$$
+where the sum runs over the generators of the cyclic subgroup of $g$. Its entries are integers. Indeed the sum over a whole cyclic subgroup is its order or zero, and subtraction over proper subgroups gives the claim by induction. By character orthogonality the Fourier support of $a_g$ is exactly the set of generators of $\langle g\rangle$. These sets are disjoint by minimality of the list. Thus the $k$ characters are independent. Fix their values at a point where none equals $1$ and take the connected component through that point of the common level set. It is a translate of dimension $h-k$. Every proper $K$ misses some $g$ on our list and hence all generators of its cyclic subgroup. The corresponding character is trivial on $W_K$, as required.
+\end{proof}
+
+For the cyclic group there is just one condition, even in highly composite order. For the Walsh basis on $\mathbb Z_2^s$ we need $s$ conditions. Already at $h=4$ the Fourier and Walsh bases thus give different answers, $3$ and $2$ respectively.
+
+\begin{samepage}
+\begin{theorem}\label{everywhere}
+For $d\ge2$ the largest dimension of an affine torus of commuting signed type III tables of side $m\ge2$ generating $M_d(\mathbb C)$ at every point is
+$$\begin{cases}
+d+1&m=2\\
+D_d(m)-1&m\ge3
+\end{cases}$$
+where $D_d(m)$ is the maximum with generation at one point. For dephased tables of side $m\ge3$ replace $m$ by $m-1$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Suppose first $m\ge3$. At dimension $D_d(m)$ the torus would be open in a product of Theorem~\ref{classify}, hence the entire product by compactness. Take all loops equal to the identity. By Theorem~\ref{tree} the pair intersections all lie in the same diagonal algebra, so this point fails to generate.
+
+For the converse number the indices from $1$ to $m$. Use the cyclic Fourier basis at loop $1$ and the coordinate basis at all other loops. These algebras give an extremal product with scalar entries on the pairs involving $1$. On the pair $\{2,3\}$ choose the fixed ratio diagonal with simple spectrum. The entries now generate the coordinate diagonals at every point, since they generate this ratio. Restrict just the first loop by Lemma~\ref{blockcost} for $\mathbb Z_d$. This costs one parameter and gives fullness everywhere.
+
+For $m=2$ write the table as
+$$Q=\begin{pmatrix}A&B\\ C&L\end{pmatrix},\qquad E=C^*(A,L),\qquad F=C^*(B,C)$$
+at a given point. The algebras $E,F$ commute and generate the full matrix algebra, so each has scalar center. In a suitable basis we therefore have
+$$E=M_p(\mathbb C)\otimes I_q,\qquad F=I_p\otimes M_q(\mathbb C),\qquad pq=d$$
+since $F$ must generate the whole commutant of $E$ in its multiplicity space. Both algebra dimensions are lower semicontinuous by independence of words, and their product is constant. Thus both are locally constant. The proof of Lemma~\ref{locallyfixed} applies separately to the loops and to the opposite pair, since each list contains the opposite of every entry on it. Hence the concrete algebras are fixed on the connected torus.
+
+For $p>1$ the projection of our torus onto the $2p$ loop eigenvalues in the first factor has dimension at most $p$. Otherwise some $p+1$ coordinates range jointly over the whole torus of that size, by selecting independent character rows. Set all these coordinates equal to $1$. Then $A$ and $L$ differ from the identity on at most $p-1$ eigenlines in total. A vector perpendicular to these lines is fixed by both, contrary to generation of $M_p(\mathbb C)$. For $p=1$ the loops contribute at most $2$.
+
+For $q>1$ the projection onto the opposite pair has dimension at most $q-1$. Indeed write $B=B_1X$ and $C=XC_1$ in the second factor as in Section 2. Simultaneously diagonalize the $X$ and $C_1B_1$. At dimension $q$ we could take $X^2=(C_1B_1)^*$, giving $CB=I$ and making $F$ abelian. For $q=1$ the pair contributes at most one. Adding the bounds gives $d+1$ if either factor is scalar, and at most $p+q-1\le d+1$ otherwise.
+
+To attain $d+1$, take one scalar phase on the opposite pair, one scalar multiple of a fixed diagonal unitary with simple spectrum on the first loop, and the $d-1$ parameters of Lemma~\ref{blockcost} for $\mathbb Z_d$ on the other loop. Finally deleting the prescribed axes preserves the phase description and generation, proving the dephased assertion.
+\end{proof}
+
+Thus in the initial example of side $2$ and size $2$ the $3$ phases already give the largest possible affine torus with generation everywhere. The distinction between an open patch and a whole torus costs $2$ parameters there. At side $3$ we can use a fixed ratio to recover the diagonals even when the loops in the coordinate basis become scalar.
+
+The separate costs of Lemma~\ref{blockcost} can also be added in the tree construction. This gives a way to distinguish products of the same dimension by the sizes of their subtori with generation everywhere.
+
+\begin{samepage}
+\begin{proposition}
+Take $m\ge3$ and a product from Corollary~\ref{hypertree}. On each colored component $B$ of size at least $2$ use the Fourier basis of a finite abelian group $G_B$ of order $|B|$. Write $k_B$ for its least number of generators. The dimension of an affine torus in the product with generation at every point is at most
+$$D_d(m)-\sum_B k_B$$
+with equality attainable whenever the fixed ratios together generate the coordinate diagonal algebra.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Remove the component vertex $B$ from the incidence tree of Corollary~\ref{hypertree}. The remaining branches contain exactly one site of $B$ each. Every other component lies in a single branch. Hence if the loop matrix on $B$ fails to connect its sites, the union of the branches belonging to one connected piece gives a nontrivial common invariant coordinate subspace. Indeed all off-diagonal cells of the table are diagonal matrices in these coordinates.
+
+The projection of the affine torus onto the phases of $B$ must therefore lose at least $k_B$ dimensions by Lemma~\ref{blockcost}. These projections use disjoint lists of parameters of the containing product, so the losses add. Conversely take the constructed translates independently on all components and keep all remaining parameters. The loop graphs together connect the sites by the tree property. With the coordinate diagonals available, the common commutant is then scalar.
+\end{proof}
+
+The ratios can always be chosen as in this proposition. Take one unitary generating each pair intersection, by using distinct phases on its minimal projections. Each intersection omitting a single index is contained in some pair intersection since $m\ge3$. The proof of Theorem~\ref{tree} shows that these smaller intersections span the coordinate diagonal algebra.
+
+\subsection*{When does one equation suffice?}
+
+There is an exact test for an arbitrary basis, with no group structure on the sites. In particular we can decide which of the products of Section 6 attain the new bound after imposing a single equation.
+
+On a component of size $h$ take the basis given by $V$ and put $L_z=V\operatorname{diag}(z)V^*$. For each nonempty proper subset $J$ of the sites consider the coordinate projection $P_J$. Join column indices $a,b$ when
+$$(V^*P_JV)_{ab}=\sum_{x\in J}\overline{V_{xa}}V_{xb}\ne0$$
+and denote the connected components of this graph by $\mathcal P_J$. The graph has at least one edge between distinct indices. Otherwise $P_J$ belongs to both diagonal algebras, against the choice of basis in Section 6.
+
+\begin{samepage}
+\begin{proposition}\label{cuttest}
+The minimum number of dimensions lost by restricting the phases to an affine torus on which $L_z$ and the coordinate diagonals generate everywhere equals the smallest dimension of a rational subspace $E\subset\mathbb Q^h$ meeting each of the spaces
+$$E_J=\left\{a\in\mathbb Q^h:\sum_{j\in C}a_j=0\text{ for every }C\in\mathcal P_J\right\}$$
+in a nonzero vector. In particular one dimension suffices exactly when the intersection of all the $E_J$ is nonzero.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Generation fails exactly when some $P_J$ commutes with $L_z$. Conjugating by $V$ shows that this occurs for $J$ exactly when the phases are constant on each $C\in\mathcal P_J$. This defines a subtorus $W_J$. The characters trivial on $W_J$ have exponent vectors precisely in $E_J\cap\mathbb Z^h$.
+
+For a translate of $H$ avoiding every $W_J$, take the rational span of the characters trivial on $H$. As in Lemma~\ref{blockcost}, its dimension is the codimension of $H$, and each proper product $HW_J$ gives the required nonzero character. Conversely choose an integral basis of the lattice $E\cap\mathbb Z^h$ and take $H$ to be the identity component of the common kernel of these characters. Then $H$ has codimension $\dim E$. For each $J$ take a nonzero integral vector of $E\cap E_J$. At a point $z$ outside the finitely many kernels of the resulting characters the translate $zH$ avoids all $W_J$.
+\end{proof}
+
+For a generic basis all the graphs are complete. Indeed for fixed $J$ and distinct $a,b$ the displayed sum is real analytic in $V$ and is not identically zero. Take the normalized sum and difference of $2$ coordinate vectors, one in $J$ and one outside, as columns $a,b$. Thus outside a finite union of proper zero sets we can simply fix $z_1/z_2$ at any value other than $1$. In size $4$ a small perturbation of the Walsh basis can therefore increase the maximum from $2$ to $3$.
+
+\begin{samepage}
+\begin{theorem}\label{oneloss}
+Let $m\ge3$ and $d\ge2$. A product of Theorem~\ref{classify} contains an affine torus of dimension $D_d(m)-1$ generating at every point if and only if the following conditions hold in the coordinates of Theorem~\ref{tree}.
+\begin{enumerate}
+\item All edges have the same color.
+\item The basis for that color satisfies $\bigcap_J E_J\ne0$.
+\item The fixed ratios on the opposite pairs separate the $d$ sites.
+\end{enumerate}
+Every such torus is obtained by fixing one character of the distinguished loop at a value different from $1$, with primitive exponent vector in $\bigcap_J E_J$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Each component of size at least $2$ costs at least one dimension by Proposition~\ref{cuttest} and the branch argument above. Hence there is just one such component and it contains all the sites. The projection onto its loop phases has codimension exactly one. All other parameters are free, even after fixing these phases, because the torus is contained in the product of its projection with all the other factors and has the same dimension as this connected product.
+
+A connected subtorus of codimension one is the kernel of a character $z^a$ with relatively prime integer exponents. By the proof of Proposition~\ref{cuttest} the vector $a$ belongs to every $E_J$. The value fixed on our translate cannot be $1$, since the identity loop would then be allowed.
+
+Suppose the ratios agree at $2$ sites. Set all the other loops and one entry of each opposite pair equal to $1$. On the distinguished loop set all phases but one equal to $1$, choosing the remaining phase to satisfy the equation, which is possible at any index with nonzero exponent. The loop differs from the identity by a matrix of rank one. The coordinate plane of the $2$ sites contains a nonzero vector fixed by this loop, and its line is invariant under every ratio. This contradicts generation.
+
+Conversely, ratios separating all sites generate the entire diagonal algebra. The character condition excludes every $W_J$, so the distinguished loop completes the generation at every point.
+\end{proof}
+
+For instance the maximum with generation at one point is the same for all the trees in Section 6. With generation everywhere, the star on $4$ sites with $3$ different colors loses at least $3$ dimensions. It loses exactly $3$ if the ratios separate the sites, since on each edge one can prescribe a single eigenvalue ratio different from $1$.
+
+\section{Infinite dimensional coefficients}
+
+Why did the preceding arguments need finite dimensional algebras? If a diagonal entry has infinitely many spectral values, we can vary its argument independently on as many disjoint arcs as we wish. All the new values of that entry commute by functional calculus. We will first arrange to have such an entry, and then choose the changes of argument so as to preserve generation at every point. Here fullness means norm generation of the unital $C^*$-algebra by a single table.
+
+\begin{samepage}
+\begin{theorem}\label{infinite}
+Let $\mathcal A$ be an infinite dimensional unital $C^*$-algebra admitting a full type III signed table of side $m$. Then there are norm-smooth commuting families of the same side of arbitrarily large finite dimension, full at every point. They can even be taken compact and connected. With prescribed identity axes the same assertion holds whenever a full table with these axes exists.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+We first obtain a generating table with a loop of infinite spectrum. If there is an entry of infinite spectrum, permute the table columns to put that entry on the diagonal. This is done on the initial single table, before constructing a commuting family. If all spectra are finite, each row generates a finite dimensional abelian algebra, since its entries commute. Encode its minimal projections by distinct phases on one unitary. The resulting $m$ unitaries on the loops, with identity elsewhere, still generate $\mathcal A$.
+
+For a loop $U$ of finite spectrum in this latter construction, some spectral projection $P$ has infinite dimensional corner $P\mathcal A P$. Otherwise the identity splits into finitely many minimal projections, which would force finite dimension since the space between $2$ minimal projections has dimension at most one by polar decomposition of a nonzero element in that space. In an infinite dimensional corner one can find a self-adjoint element of infinite spectrum. Indeed if every self-adjoint element has finite spectrum, split the corner by a nontrivial spectral projection and continue in an infinite dimensional subcorner. At each step retain the projection on the piece discarded. The resulting projections $P_j$ are nonzero and mutually orthogonal. The series $\sum_j2^{-j}P_j$ converges in norm, and its spectrum contains every $2^{-j}$, a contradiction. Choose such an element $h$ in $P\mathcal A P$ and replace $U$ by $U e^{i\epsilon h}$ for small nonzero $\epsilon$. The old spectral values are recovered by collapsing disjoint small arcs, so generation persists and the new loop has infinite spectrum.
+
+Now denote the infinite spectrum loop by $V$. For any $n$ choose $n$ points of its spectrum and mutually disjoint small arcs around them. Choose smooth real functions $h_j$ supported on these arcs, each taking value $1$ at the chosen point. Their restrictions to the spectrum are linearly independent. Replace $V$ alone by
+$$V\exp\left(i\sum_j t_j h_j(V)\right)$$
+For $t$ in a small real ball the scalar map on the circle is a diffeomorphism since its angular derivative stays positive. Thus the new loop recovers $V$ by functional calculus and preserves all line commutations. Different values of this loop commute and the other entries are fixed, so the table test applies. Linear independence and a local logarithm give an embedded ball. With $2k$ functions, restricting to a product of $k$ small circles inside the ball gives a compact $k$-torus. Fixed identity axes can be removed and restored throughout.
+\end{proof}
+
+\subsection*{Existence of generating tables}
+
+The hypothesis of Theorem~\ref{infinite} concerns a single table. There is no comparison between distinct parameters in this question. Write $\mathcal A$ for a unital $C^*$-algebra. If the side is allowed to vary, the answer is exactly finite generation. Indeed a finite set of generators can be replaced by self-adjoint generators, then by unitaries using exponentials on short arcs, and these fit on the loops. At side $2$ write
+$$Q=\begin{pmatrix}A&C\\D&B\end{pmatrix}$$
+Every member of $\{A,B\}$ commutes with every member of $\{C,D\}$. Thus the exact requirement is that $\mathcal A$ be generated by $2$ mutually commuting subalgebras, each generated by $2$ unitaries. Neither pair is required to commute internally. In particular for simple $\mathcal A$ with no pair of commuting nonscalar subalgebras jointly generating it, this reduces to generation by $2$ unitaries.
+
+For the loops we use the generator estimate of Ichihara and Nagisa, recorded by Nagisa \cite{nagisa}. Write $\operatorname{gen}(\mathcal A)$ for the least number of self-adjoint generators. For $m\ge2$ their estimate gives
+$$\operatorname{gen}(\mathcal A)\le (m-1)d^2+1\quad\Longrightarrow\quad
+\operatorname{gen}(M_d(\mathcal A))\le m$$
+for unital $\mathcal A$. At $m=2$ the conclusion is single generation, since we can take the $2$ generators as real and imaginary parts of one element. See also Thiel and Winter \cite{tw}. In our problem the remaining $m(m-1)$ cells can carry central generators. We give the matrix construction to explain how the $2$ sets of generators fit together.
+
+\begin{samepage}
+\begin{proposition}\label{amplified}
+Let $m\ge2$ and $d\ge1$. Suppose $\mathcal A$ is generated by at most $(m-1)d^2+1$ self-adjoint elements together with at most $m(m-1)$ additional central self-adjoint elements. Then $M_d(\mathcal A)$ has a full table of side $m$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Use the additional central generators off the loops, tensored with the identity matrix. We describe the loops before passing to small exponentials. On the first put a diagonal matrix of $d$ self-adjoint generators, shifted by constants so that the spectra are disjoint. This recovers the coordinate projections. For the second take a self-adjoint matrix with positive invertible entries just above the diagonal, each encoding one generator by addition of a large scalar. Compression to each such position and polar decomposition give the adjacent matrix units, since the absolute value is invertible in its support corner. Thus all matrix units are available. Each remaining position above the diagonal can carry $2$ generators as real and imaginary parts, each diagonal position one. Fill the other loops with arbitrary self-adjoint matrices in the same manner without positivity restrictions. With zero padding the number of positions for generators is
+$$d+d^2-(d-1)+(m-2)d^2=(m-1)d^2+1$$
+The matrix units recover each coefficient, and taking small exponentials preserves generation and line commutation.
+\end{proof}
+
+Consequently every finitely generated unital algebra admits a matrix amplification with a generating table of side $2$. In the commutative case without amplification, $C(X)$ on a compact Hausdorff space admits a generating table exactly when $X$ embeds in $\mathbb T^{m^2}$, by Stone-Weierstrass. We next give a finite dimensional test for matrix coefficients over a space.
+
+A table of continuous matrix functions has to do $2$ jobs. At each point of $X$ its values must generate $M_d(\mathbb C)$. At distinct points the tables of values must be distinguishable even after a simultaneous unitary change of basis. To carry out the second test we use traces, just as one uses the values of scalar functions to separate points.
+
+\section{Cubes and spheres}
+
+What is the largest possible number of real variables in a generating table of continuous matrix functions? Each evaluation has to generate the full matrix algebra, and the table must distinguish the points even after we forget the choice of basis at each point. To count parameters we first make the second condition precise.
+
+Let $\mathcal T_{m,d}$ be the set of unitary tables in $M_d(\mathbb C)$ satisfying line commutation and generating $M_d(\mathbb C)$. Use the ordinary matrix trace and write $\tau(Q)$ for the list of traces of all words in the entries and their adjoints of length at most $2d^2-1$. Put
+$$Y_{m,d}=\tau(\mathcal T_{m,d}),\qquad D_{m,d}=\dim_{\mathbb R}Y_{m,d}$$
+Here we use semialgebraic dimension, the largest dimension of a smooth cell in a finite decomposition into such cells, see Coste \cite{coste}. The number $D_{m,d}$ measures the freedom in a single generating table up to change of basis. In contrast, $D_d(m)$ measures the dimension of a family subject to commutation between different tables. We assume $m\ge2$ so that the set is nonempty, for instance by using a diagonal unitary with distinct eigenvalues and a cyclic shift on $2$ loops.
+
+\begin{samepage}
+\begin{theorem}\label{fullcube}
+Let $m\ge2$, $d\ge1$ and let $X$ be a nonempty compact Hausdorff space. The algebra $C(X,M_d(\mathbb C))$ has a full type III table of side $m$ exactly when some embedding $X\to Y_{m,d}$ has a continuous lift to $\mathcal T_{m,d}$. For $X=[0,1]^k$ the exact test is $k\le D_{m,d}$. In particular
+$$D_{m,1}=m^2,\qquad D_{2,d}=d^2+3,\qquad
+D_{m,2}=\max\{2m^2-2m+3,m^2+3m-3\}$$
+More generally $D_{m,d}$ is effectively computable for every pair $(m,d)$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Let $L_r$ be the linear span of all words of length at most $r$ in the entries and their adjoints, starting with $L_0=\mathbb C1$. Once $L_{r+1}=L_r$, multiplication by any letter leaves $L_r$ invariant. Thus for a generating table the dimensions increase strictly until they reach $d^2$, and $L_{d^2-1}=M_d(\mathbb C)$. This makes generation a semialgebraic rank test. The scalar product $\operatorname{Tr}(uv^*)$ of a word of length at most $d^2$ with one of length at most $d^2-1$ uses at most $2d^2-1$ letters. Hence the traces determine the Gram matrix of a spanning list as well as the matrix of left multiplication by each letter on this list. $2$ tables with equal traces therefore give a linear isometry between the $2$ matrix spaces matching words and intertwining left multiplication by every letter. It preserves the unit and the adjoints, so it comes from an inner automorphism. Conversely conjugacy preserves the list.
+
+Suppose the entries of a table $Q$ generate the section algebra. Evaluating at any $x\in X$ gives a generating table in the fiber. If $\tau(Q(x))=\tau(Q(y))$, a single unitary conjugates the entries at $x$ to those at $y$. The same conjugacy then holds for every section by generation. Applying this to scalar functions gives $x=y$. The continuous map $x\to\tau(Q(x))$ is therefore an embedding by compactness, with lift $Q$.
+
+Conversely, a continuous lift of an embedding gives sections generating every fiber, and their values at distinct points are never simultaneously conjugate. The embedding makes $X$ metrizable, so the section algebra is separable. Apply the fiber separation criterion of Thiel \cite{thiel} to the real and imaginary parts of the entries together with the unit. Since every automorphism of $M_d(\mathbb C)$ is inner, these sections generate the whole algebra.
+
+By real quantifier elimination $Y_{m,d}$ is semialgebraic. Its dimension can be computed by testing which coordinate projections have interior. The fibers of $\tau$ are the conjugation orbits, all of dimension $d^2-1$ since the commutant is scalar. Thus
+$$D_{m,d}=\dim_{\mathbb R}\mathcal T_{m,d}-(d^2-1)$$
+For the cube, necessity follows from covering dimension, which agrees with dimension on semialgebraic sets. Conversely use semialgebraic choice to select one table for each trace list. By cell decomposition we can partition the set of trace lists into finitely many cells on each of which this choice is continuous. A cell of dimension $D_{m,d}$ contains a copy of $[0,1]^k$ for every $k\le D_{m,d}$, and the chosen tables give the lift there. This proves the effective test. The scalar formula is immediate.
+
+At side $2$ the $2$ commuting subalgebras in a full fiber are factors since their centers commute with the whole fiber. Hence after conjugation they are the $2$ tensor factors of sizes $a,b$ with $ab=d$. Indeed the second lies in the commutant of the first and must exhaust it by generation. The resulting conjugacy classes are parametrized by $2$ independent generating unitary pairs modulo conjugation in their respective sizes. Unitary pairs generating $M_a(\mathbb C)$ form a nonempty open subset of dimension $2a^2$ and their orbits have dimension $a^2-1$. The $2$ lists of pair traces determine the joint traces by tensor multiplication and are recovered from them by normalized partial evaluations, taking the other word empty. Thus the dimension at this factorization is $a^2+b^2+2$. Its maximum is $d^2+3$ since $d^2+3-(a^2+b^2+2)=(a^2-1)(b^2-1)$, with equality at $a=1$.
+
+Finally take $d=2$. Draw a bipartite graph with a vertex for each row and column and an edge for each nonscalar cell. Each component with edges uses one basis of rays, since the commutant of a nonscalar unitary is diagonal. If there are $l$ such components and $e$ edges, the dimension before conjugation is $m^2+e+2l$. A scalar cell contributes one phase, a nonscalar cell $2$, and each unordered basis of rays has dimension $2$. Fullness requires at least $2$ distinct bases and is open and attainable for every graph with $l\ge2$. If the component sizes on the $2$ sides are $a_j,b_j$, then
+$$e\le\sum_j a_jb_j\le(m-l+1)^2+l-1$$
+Expand after subtracting one from each size and bound the sum of products by the product of sums. Equality comes from a complete square and $l-1$ isolated edges. Subtracting $3$ for conjugation and maximizing the resulting convex quadratic at $l=2,m$ proves the last formula.
+\end{proof}
+
+For instance $C([0,1]^k,M_d(\mathbb C))$ at side $2$ admits full commuting families of arbitrarily large dimension precisely for $1\le k\le d^2+3$ among positive $k$. With just $2$ self-adjoint generators the corresponding threshold is $d^2+1$, by the cube result in \cite{nagisa}. Proposition~\ref{amplified} puts the $2$ extra coordinates in the scalar cells, and Theorem~\ref{fullcube} shows that this gain is optimal even allowing arbitrary unitary entries subject to line commutation. With prescribed identity axes all existence tests apply after deleting the axes, and side one simply means generation by one unitary.
+
+We can in fact compute $D_{m,d}$ in all sizes. Consider first the diagonal cells. We can put a different eigenbasis on each of them, at the price of making all the other cells scalar. If $d$ is large, the freedom in choosing these bases is substantial. If $m$ is large, we can do better by keeping just $2$ bases and using the first one on a whole square of side $m-1$. We will see that these $2$ constructions suffice.
+
+\begin{samepage}
+\begin{theorem}\label{alldimensions}
+For $m,d\ge2$ the largest $k$ for which $C([0,1]^k,M_d(\mathbb C))$ admits a full type III table of side $m$ is
+$$D_{m,d}=\max\left\{(m-1)d^2+m(m-1)+1,\ dm^2-2(m-1)(d-1)+(d-1)^2\right\}$$
+with the first value attained by putting arbitrary unitaries on the loops and scalars elsewhere. The second uses a square of side $m-1$ and one further cell in the opposite corner. For $m>2$ the first value is larger for $m<d+1$, the second for $m>d+1$, and they agree for $m=d+1$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Put $n=d-1$. By Theorem~\ref{fullcube} we must count the parameters of a single generating table, then subtract $d^2-1$ for simultaneous conjugation. In the first construction we have $md^2+m(m-1)$ parameters before subtraction. Generation holds on a nonempty open set, as is already seen on $2$ loops.
+
+In the second construction choose $2$ maximal diagonal algebras with scalar intersection. This is an open condition, satisfied for instance by the diagonal algebras in the coordinate and Fourier bases. Each algebra amounts to an unordered orthogonal basis of lines, with $d^2-d=dn$ parameters. Indeed we can divide out the phases of the $d$ columns of a unitary, and ordering the lines makes only a finite difference.
+
+On the first $m-1$ rows and columns choose every entry independently in the unitary group of the first algebra. Choose the last diagonal entry in the second algebra and use an independent scalar phase in every remaining cell. With simple spectra in the square and at the last corner the table recovers the $2$ algebras. They generate $M_d(\mathbb C)$ since their common commutant is scalar. Thus we get
+$$2dn+d\left[(m-1)^2+1\right]+2(m-1)=2dn+dm^2-2(m-1)n$$
+parameters before subtraction. The second count minus the first is $n(m-2)(m-d-1)$.
+
+For the converse, simultaneously diagonalize each row and each column of a generating table. Write $R_i,C_j$ for the resulting maximal diagonal algebras. There may be many choices when some joint eigenspaces have dimension greater than one. We allow all choices and put
+$$r_{ij}=d-\dim_{\mathbb C}(R_i\cap C_j),\qquad E=\sum_{i,j}r_{ij}$$
+as in Section 5. A matrix common to all the $R_i$ commutes with every entry and is therefore scalar. The same holds for the $C_j$. Lemma~\ref{cross} gives $E\ge2(m-1)n$.
+
+The point is that we need to count the bases on just one side of the table. Suppose we know all the $C_j$. Every spectral projection of $Q_{ij}$ is a sum of some of the $d$ projections onto the lines of $C_j$, giving only finitely many choices. Since $Q_{ij}$ belongs to $R_i\cap C_j$, it has at most $d-r_{ij}$ distinct eigenvalues. Thus if the list of column algebras depends on $F$ real parameters the tables depend on at most
+$$F+dm^2-E$$
+real parameters. This estimate allows the row bases to vary arbitrarily once the column bases are given.
+
+More precisely, we split the choices of the table and all the bases into finitely many semialgebraic sets by prescribing the numbers $r_{ij}$ and the coincidences among the algebras. We can describe a basis of lines by its $d$ rank one projections. The intersection dimensions are rank conditions on their linear spans. On each set take $F$ to be the dimension of its projection onto the lists of column algebras. The estimate follows by counting the dimension of the fibers over these lists, using the dimension theorem for semialgebraic maps, see Coste \cite{coste}. The dimension of a finite union is the largest of the dimensions.
+
+We always have $F\le mdn$. For a second estimate, first choose the basis of a single row $i$. To see what remains to be chosen for column $j$, the algebra $R_i\cap C_j$ amounts to a partition of the row basis into $d-r_{ij}$ parts. Once this finite choice is made, the column basis must split over the same orthogonal subspaces. If the parts have sizes $s_1,\ldots,s_l$, the number of parameters is thus at most
+$$\sum_{a=1}^l s_a(s_a-1)\le r_{ij}(r_{ij}+1)$$
+because $\sum_a(s_a-1)=r_{ij}$. For example, at $r_{ij}=1$ we can change basis in just one plane, with $2$ real parameters.
+
+Write $c(r)=r(r+1)$. Counting from each possible initial row and averaging gives
+$$F\le dn+\frac{1}{m}\sum_{i,j}c(r_{ij})\le dn+\frac{d}{m} E$$
+since $0\le r_{ij}\le d-1$. For $m\le d$ we now have
+$$F-E\le\min\left\{mdn-E,\ dn+\left(\frac{d}{m}-1\right)E\right\}$$
+where the first expression decreases and the second increases or stays constant. They agree at $E=m(m-1)n$, giving the required upper bound $dm^2+mdn-m(m-1)n=md^2+m(m-1)$ before conjugation.
+
+Suppose now that $m\ge d+1$. We improve the averaging argument by counting each distinct column basis only once. Denote the distinct column algebras by $B_s$, with $b_s$ columns and $a_s$ rows having algebra $B_s$. We have $\sum_s b_s=m$ and $\sum_s a_s\le m$. Put $u_{is}=d-\dim_{\mathbb C}(R_i\cap B_s)$. We obtain
+$$F\le dn+\frac{1}{m}\sum_{i,s}c(u_{is}),\qquad E=\sum_s b_s\sum_i u_{is}$$
+with the multiplicities occurring only in the second formula.
+
+For a fixed $s$ the algebras $R_i\cap B_s$ have scalar intersection inside $B_s$, so their codimensions add up to at least $n$. Exactly $m-a_s$ of these codimensions are positive. For $1\le r\le n$ we have
+$$mr-\frac{m-1}{d}c(r)\ge n$$
+by concavity. Indeed at $r=n$ we have equality, and at $r=1$ the excess is $(d-2)(m-d-1)/d$. Consequently
+$$mb_s\sum_i u_{is}-\frac{m-1}{d}\sum_i c(u_{is})\ge m(b_s-1)n+(m-a_s)n$$
+by applying the preceding inequality to one copy of $B_s$ and the codimension bound to the other copies. Summing over $s$ gives
+$$mE-\frac{m-1}{d}\sum_{i,s}c(u_{is})\ge m(m-1)n$$
+and substitution in the estimate for $F$ yields $F\le dE/(m-1)$. Since $m-1\ge d$, the dimension before conjugation is at most
+$$dm^2-\left(1-\frac{d}{m-1}\right)E\le dm^2-2(m-1)n+2dn$$
+by Lemma~\ref{cross}. This is the second count, as desired.
+\end{proof}
+
+For instance, take $d=3$. At side $3$ the $3$ freely chosen loops give $25$ parameters up to conjugation, compared with $23$ for a square of side $2$ and a corner. At side $4$ both constructions give $40$. At side $5$ the square and the corner give $63$, compared with $57$ for the loops.
+
+We can also identify the tables accounting for the largest dimension. Here we may permute the rows and columns independently, since we are studying generation by one table. Such permutations need not preserve the commutation test between different tables.
+
+\begin{samepage}
+\begin{proposition}
+For $m,d\ge2$, outside a semialgebraic subset of $Y_{m,d}$ of dimension strictly less than $D_{m,d}$, the only patterns of nonscalar entries are the following, up to row and column permutations.
+\begin{enumerate}
+\item For $m\le d+1$ we can have the $m$ loops.
+\item For $m\ge d+1$ we can have a square of side $m-1$ together with the opposite corner.
+\end{enumerate}
+The nonscalar entries have simple spectra. In the second pattern all entries in the square have the same eigenbasis of lines.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+We look at the sets used in the proof of Theorem~\ref{alldimensions} whose tables attain the largest dimension. The dimension lost on passing to traces is always $d^2-1$, since all the conditions are invariant under conjugation. We can prescribe the number of distinct eigenvalues in every cell as well. Equality requires this number to be $d-r_{ij}$ everywhere.
+
+For $m\le d$ we must have equality in $c(r_{ij})\le dr_{ij}$ for every cell. Indeed the bound from averaging alone is increasing or constant up to the crossing point, and beyond it the bound from all column bases is strictly smaller. Thus every $r_{ij}$ is $0$ or $n$.
+
+For $m\ge d+1$ equality in the last summation requires $\sum_s a_s=m$. By interchanging rows and columns we see that the same distinct algebras occur on both sides. If $d=2$ the only possibilities for $r_{ij}$ are again $0,n$. For $d\ge3$ strict concavity gives the same conclusion except at $m=d+1$, where $1$ is also possible.
+
+Suppose in this last case that $2$ distinct algebras $B,C$ have intersection of codimension one. In counting the distinct column algebras, the estimate from every initial row must be exact, since their average is exact. Start with any third algebra $A$ as the row algebra. If $A\cap B$ is scalar, the count allows $dn$ parameters for $B$. But by choosing $C$ first we need at most $2$ for $B$, a strict improvement. The same applies with $B,C$ interchanged. Repeating this argument shows that every $2$ distinct algebras have intersection of codimension one.
+
+In the basis of $B$ every other algebra then changes the basis on just one pair of lines. If $2$ different pairs occur, the corresponding algebras can share only matrices diagonal in the basis of $B$, since the allowed off-diagonal positions are disjoint. Such a diagonal must be constant on each of the $2$ pairs, giving codimension at least $2$. Thus the pair is the same throughout. The projection onto its plane then commutes with every table entry, contrary to generation for $d\ge3$.
+
+We have proved that $r_{ij}=0$ or $n$. Thus the nonscalar cells are exactly the matches between identical row and column algebras. They form disjoint rectangles using disjoint rows and disjoint columns. Write $l$ for their number and $e$ for their total area. We need $l\ge2$ by generation. As in the case $d=2$, we have
+$$e\le(m-l+1)^2+l-1$$
+and the table dimension is at most $m^2+ne+ldn$ before conjugation. Substitution gives a strictly convex quadratic in $l$. Its maximum can occur only at $l=2$ or $l=m$, giving the $2$ counts above. For $l=m$ we have $m$ single cells. For $l=2$ equality in the area bound requires that all the extra rows and columns occur in the same rectangle, as claimed.
+\end{proof}
+
+The dimension of the space of trace lists also lets us compare a cube with a sphere. A cube of the largest allowed dimension fits inside a single coordinate neighborhood. What prevents a sphere of the same dimension from fitting into some other part of the space?
+
+\begin{samepage}
+\begin{theorem}\label{spheres}
+For $m,d\ge2$ and $k\ge0$ the algebra $C(S^k,M_d(\mathbb C))$ has a full type III table of side $m$ exactly when
+$$k<D_{m,d}$$
+with $D_{m,d}$ given by Theorem~\ref{alldimensions}. More generally no nonempty compact manifold without boundary of dimension $D_{m,d}$ embeds in $Y_{m,d}$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Write $Y=Y_{m,d}$ and $D=D_{m,d}$. For $k<D$ embed the sphere in the cube of dimension $D$ and restrict a generating table, using Theorem~\ref{fullcube}. For $k>D$ the dimension already prevents an embedding. We prove the assertion about compact manifolds to settle the remaining case.
+
+First observe that the topology on $Y$ is the quotient topology for simultaneous conjugation. Indeed, suppose a sequence of trace lists converges to the trace list of a generating table $Q$. By compactness of the product of the unitary groups, any subsequence of representing tables has a further subsequence converging to some table $R$. The Gram matrix of words of length at most $d^2-1$ has rank $d^2$ for $Q$ and is the same for $R$. Thus $R$ generates as well and is conjugate to $Q$ by Theorem~\ref{fullcube}. This proves convergence of the orbits, with distance measured by minimizing the distance of representatives over the compact unitary group.
+
+Now any homeomorphism of the circle acts on $Y$ by applying continuous functional calculus to every cell. The inverse homeomorphism recovers the original entries, so generation and line commutation are preserved. Functional calculus commutes with changes of basis, so the resulting map on $Y$ is a homeomorphism by the quotient description.
+
+Let $V$ be the open subset of points of $Y$ having a neighborhood homeomorphic to an open set in $\mathbb R^D$. The complement has dimension less than $D$. Indeed a finite semialgebraic stratification with the frontier condition has open strata in dimension $D$, see \cite{coste}. An embedded compact $D$-manifold without boundary must therefore meet $V$. The intersection of its image with $V$ is closed in $V$ by compactness and open in $V$ by Brouwer's invariance of domain \cite{hatcher}.
+
+Take a point of this intersection and a representing table $Q$. Choose a point of the circle outside the finite union of the spectra of its entries. Cutting the circle there puts all these spectra inside a closed arc parametrized by angles $a\le x\le b$ with $b-a<2\pi$. For $0<t\le1$ take the circle homeomorphism given on this arc by
+$$e^{ix}\to e^{i(a+t(x-a))}$$
+and extend the angular map linearly from $b$ to $a+2\pi$, fixing $a+2\pi$. This gives the identity at $t=1$. The resulting path of trace lists stays in $V$, since each homeomorphism preserves the property defining $V$. It must therefore stay in the compact image of the manifold.
+
+As $t$ tends to zero every entry converges to $e^{ia}I$. The limiting trace list cannot belong to $Y$, since the Gram matrix now has rank one and $d\ge2$. This contradicts compactness.
+\end{proof}
+
+Thus at side $2$ the last cube has dimension $d^2+3$ and the last sphere has dimension $d^2+2$. For instance, with $2$ by $2$ matrices as entries, we can generate over the $7$-dimensional cube and over the $6$-sphere, but the $7$-sphere is already too large.
+
+\section{Quotient projections and the sixth moment}
+
+Let us return to a single complex Hadamard matrix. Divide row $i$ by row $j$ entry by entry and project onto the resulting line. For operator entries we can still divide the rows, but the result is a column of operators. The construction of \cite{nc,random} replaces the line by the range of this column. For a type III Hadamard matrix of order $N$ put
+$$Z_{ij}(a)=H_{ia}H_{ja}^*,\qquad (P_{ij})_{ab}=\frac1N Z_{ij}(a)Z_{ij}(b)^*$$
+The $P_{ij}$ belong to $M_N(A)$. The column vector $Z_{ij}/\sqrt N$ is an isometry and $P_{ij}$ is its range projection. For $A=M_d(\mathbb C)$ it has rank $d$. At $d=1$ we recover the rank $1$ projections of \cite{bn}, giving a flat model in the sense of \cite{flat}. We call a square matrix of projections magic when the projections in each row and each column are pairwise orthogonal and sum to the identity.
+
+\begin{samepage}
+\begin{lemma}
+The matrix $P$ is magic. If $H$ is dephased then the unital algebra generated by all the blocks $(P_{ij})_{ab}$ is exactly the coefficient algebra generated by the entries of $H$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+For fixed $i$ the inner products of the columns $Z_{ij}$ reduce to the Gram matrix of rows indexed by $j$. For fixed $j$, use $Z_{ij}(a)=H_{ja}^*H_{ia}$ to obtain the opposite Gram matrix. In each case the normalized columns form a unitary matrix over $A$, since both Gram identities hold by the $2$ unitarities of Section 1 and multiplication on the left by a diagonal unitary. This proves the magic relations. Thus the assignment $u_{ij}\to P_{ij}$ defines a representation of Wang's quantum permutation algebra \cite{wang}.
+
+For the second assertion one inclusion follows from the definition. With the distinguished row and column both indexed by zero, one has
+$$N(P_{i0})_{a0}=H_{ia}$$
+Thus every entry is recovered.
+\end{proof}
+
+In the order $9$ example we get an explicit witness. Write $o=(0,0)$ and $i_r=(r,0)$ for $r=1,2$. Then
+$$9(P_{i_1 o})_{i_1 o}=A,\qquad 9(P_{i_2 o})_{i_2 o}=B$$
+The $2$ blocks belong to different projections. The formula concerns the algebra of the individual matrix blocks. It does not assert that the $2$ corresponding projections fail to commute. In fact they are in the same column of a magic unitary and have zero product.
+
+\subsection*{Averaging and fixed vectors}
+
+Consider the order $9$ example with diagonal $A$, $B$ diagonal in the Walsh basis and scalar phase $z$ in the $2$ opposite cells. Let $\mu$ be product Haar measure on the $5$ phases $a_1,a_2,b_1,b_2,z$. We first measure the failure of $A$ and $B$ to commute.
+
+\begin{samepage}
+\begin{proposition}
+For the normalized trace $\operatorname{tr}_2$ one has
+$$\int \operatorname{tr}_2\big((AB-BA)^*(AB-BA)\big)\,d\mu=1$$
+The same value is obtained by taking the $5$ independent variables uniformly in the $q$th roots of unity for any $q\ge2$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+The integrand is $|a_1-a_2|^2|b_1-b_2|^2/4$. The $2$ factors in the numerator have mean $2$ and are independent. This works whenever the individual phases are independent with mean zero.
+\end{proof}
+
+How much of this failure of commutation can we detect from the quantum permutation action? Write $P_x$ for the magic unitary associated to $H_x$. In tensor degree $k$ a fixed vector is an array of complex numbers $f_J$ satisfying
+$$\sum_{J} f_J (P_x)_{i_1j_1}\ldots (P_x)_{i_kj_k}=f_I 1$$
+for every $I=(i_1,\ldots,i_k)$ and every $x$, with $J=(j_1,\ldots,j_k)$. In degree $1$ the constant vector is fixed by the row sum condition. In higher degrees the order of the factors matters.
+
+These spaces describe the Hopf image in the sense of \cite{hopf}, the smallest quantum permutation group through which the representation factors. To compute them for coefficients in $M_d(\mathbb C)$, form the scalar matrix
+$$(T_x^{(k)})_{I,J}=\operatorname{tr}_{Nd}((P_x)_{i_1j_1}\ldots (P_x)_{i_kj_k})$$
+Here and below the trace is normalized. Assume that the parameter space is compact and the family continuous. For the scalar case of this averaging procedure see \cite{families}.
+
+\begin{samepage}
+\begin{proposition}
+With any probability measure of full support, the fixed space in tensor degree $k$ of the family model is the kernel of $1-\int T_x^{(k)}\,d\mu(x)$. In the order $9$ $5$-torus this same kernel is obtained on a grid of $q$th roots for $q>2k$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+If $f$ is fixed, taking normalized traces gives $T_x^{(k)}f=f$ at every point and hence also after averaging. For the converse subtract the right side from the left in each tensor equation as in \cite{random}. The sum over $I$ of the squared normalized Hilbert-Schmidt norms of these differences is
+$$2\|f\|^2-2\operatorname{Re}\left(\langle T_x^{(k)}f,f\rangle\right)$$
+by unitarity. A zero integral forces zero error everywhere, by continuity and full support. The universal relations fixing $f$ then hold in the Hopf image, and conversely.
+
+For the second assertion each entry of the Hadamard matrix is a linear combination of individual phase variables or a constant. Each projection block has exponents between $-2$ and $2$ in any one coordinate. Thus the product in $T_x^{(k)}$ has exponents between $-2k$ and $2k$. Averaging on the grid keeps just the constant term, as does Haar integration.
+\end{proof}
+
+Before looking at higher moments we can settle the comparison in degree $2$. This degree is also a first test of the distinction between the matrix entries of a projection and the projection itself.
+
+\begin{samepage}
+\begin{theorem}
+In the order $9$ example let $A,B$ vary independently in $2$ fixed unitary eigenbases and let $z$ run over the circle. The second fixed space has dimension $5$, even when the bases coincide. The same space is obtained by restricting both $A$ and $B$ to scalar unitaries.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Index a candidate fixed vector by ordered pairs of physical rows. The equation for the fundamental magic unitary acting twice has a simple consequence. For physical labels $x,y,v,w$ one has
+$$(f_{xv}-f_{yw})P_{xy}P_{vw}=0$$
+Indeed multiply the fixed vector equation on the left by $P_{xy}$ and on the right by $P_{vw}$. Conversely summing over $y,w$ recovers the equation. Thus we join $(x,v)$ to $(y,w)$ whenever this product is nonzero at some parameter. The equation just says that $f$ is constant on each connected component. The dimension of the solution space is therefore the number of components.
+
+Write $x=(i,a)$, $y=(j,b)$, $v=(k,c)$, $w=(l,d)$ in $\mathbb Z_3^2$. For the isometries $V_{xy}=Z_{xy}/3$, the product is nonzero exactly when $V_{xy}^*V_{vw}\ne0$. At an output index $(r,u)$ the block of $V_{xy}$ is
+$$\frac13\beta(a-b,r)\overline{\beta(i-j,u)}Q_{ir}Q_{jr}^*$$
+The sum over $u$ in the overlap forces $i-j=k-l$, or equivalently $i-k=j-l$. When this holds the overlap is
+$$\frac13\sum_r\beta(c-d-a+b,r)Q_{jr}Q_{ir}^*Q_{kr}Q_{lr}^*$$
+If $i=k$, then $j=l$ and the operator factors cancel in the displayed order. Thus the inner differences $a-c,b-d$ must agree. We have at least $3$ components for outer difference zero, and at least one for each of the $2$ nonzero outer differences.
+
+Already at the all-identity table, vertices with the same $2$ differences are joined. To join inner differences at a fixed nonzero outer difference $\delta$, choose $(i,k)=(\delta,0)$ and $(j,l)=(0,-\delta)$. Restrict $A,B$ to independent scalars and put $z=1$. At $r=\delta$ the term involves the conjugate of the diagonal phase at $\delta$, appearing nowhere else in this sum. The overlap is thus nonzero somewhere, regardless of the inner differences. This gives exactly $5$ components on the scalar subfamily. The preceding restrictions show that the full family joins no further components.
+\end{proof}
+
+Thus the commutator average can vary while this tensor invariant stays fixed. The same calculation works on the independent sign grid because the distinguished variable still occurs only once.
+
+How far does the coincidence in degree $2$ persist? We will write the tensor equations as a walk between $2$ copies of the index set. With scalar entries the question is how often an edge is traversed in each direction. With matrix entries we have to remember the order in which the edges occur.
+
+Take again a finite abelian group $G$ of order $m$. Use one copy of $G$ for vertices $r$ and the other for colors $i$. We think of a step from $r$ to $s$ of color $i$ as the path $r\to i\to s$ in the complete bipartite graph $K_{m,m}$. In particular a step may return immediately. For a table $Q$ and a difference $\delta\in G$ put
+$$D_i^\delta(r)=Q_{ir}Q_{i-\delta,r}^*$$
+and attach the product $D_i^\delta(r)D_i^\delta(s)^*$ to this step. Equivalently, on the edge from $r$ to $i$ use $D_i^\delta(r)$ and on the reverse edge use its adjoint. A path gives a product in the order of traversal. For example $r\to i\to s\to j\to r$ gives
+$$D_i^\delta(r)D_i^\delta(s)^*D_j^\delta(s)D_j^\delta(r)^*$$
+which is $1$ if either $i=j$ or $r=s$. Below we suppress $\delta$ when it is fixed.
+
+Let $u$ be the fundamental magic unitary of the Hopf image, acting on the $m^2$ rows, and write $c_k$ for the dimension of the fixed space of $u^{\otimes k}$. We give the following form of the word test of \cite{random}, to explain the role of the scalar factors in it.
+
+\begin{samepage}
+\begin{lemma}\label{walktest}
+Use Fourier coordinates $t_h$ in the inner row indices, keeping the outer indices $i_h$. Start at any $r_0$ and take $k$ steps of colors $i_1,\ldots,i_k$, with $r_h=r_{h-1}-t_h$. The Fourier coefficients of a fixed vector satisfy
+$$f_t(i-\delta)\prod_{h=1}^k D_{i_h}^\delta(r_{h-1})D_{i_h}^\delta(r_h)^*=\mathbf{1}_{r_k=r_0} f_t(i)1$$
+for every $r_0,\delta$ and every table in the family. Here $i-\delta$ means translating all colors by $-\delta$. These equations suffice. For $k\ge1$ a translation orbit of colors gives at most one dimension, and only for a closed walk.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Expand a vector as
+$$f((i_1,a_1),\ldots,(i_k,a_k))=\sum_t f_t(i)\prod_{h=1}^k\beta(a_h,t_h)$$
+using the symmetric Fourier matrix of Section 1. In the space of the quotient projections split the inner column variable into the character lines spanned by $m^{-1/2}\overline{\beta(\delta,\mathord\cdot)}$. The formula for $V_{xy}$ in the preceding proof applies with $m$ in place of $3$. Thus $P_{ia,jb}$ is zero outside the space for $\delta=i-j$, and on that space its block from $s$ to $r$ is
+$$\frac{1}{m}\beta(a-b,r-s)D_i^\delta(r)D_i^\delta(s)^*$$
+by multiplication of the isometry by its adjoint. All $k$ factors must use the same space. Summing over each $b_h$ cancels $1/m$ and imposes $r_{h-1}-r_h=t_h$. The block from $r_k$ to $r_0$ on the right of the fixed vector equation is zero unless these indices coincide. This proves the equivalence. Taking $\delta=0$ forces closure for a nonzero coefficient. Since the products are unitary, one coefficient then determines all its translates.
+\end{proof}
+
+We will use this lemma in situations where the coefficients on a surviving orbit must agree. In particular this holds if the all-identity table is available, by evaluating there. An orbit then survives exactly when its word is $1$ for every choice of starting vertex, translation of the colors, $\delta$ and table. Changing the starting vertex translates all vertices by a common element. Both translations act freely together on the lists of vertices and colors, with $m^2$ choices for a walk of positive length.
+
+Call a closed walk balanced if each edge occurs equally often in both directions. For example a walk traversing a triangle in the vertex set twice with alternating colors is balanced. To check balance write $e_j(r)$ for the number of departures from $r$ with color $j$ minus the number of arrivals there with this color. Thus balance means $e_j(r)=0$ for all $j,r$.
+
+\begin{samepage}
+\begin{proposition}\label{balance}
+For symmetric scalar tables with independent phases, with or without fixed identity axes, the fixed space has as basis the indicators of the balanced orbits in Fourier coordinates. The same description holds for the family of all scalar tables.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Balance cancels all factors by commutativity. Conversely choose any free loop $Q_{aa}$. Its exponent is $e_a(a)-e_{a+\delta}(a)$. Varying $\delta$ and the starting vertex shows that for each vertex the counts are equal for all colors. Since they sum to zero, each is zero. This also proves the assertion for the larger family.
+\end{proof}
+
+By an extremal torus we mean the entire product of Theorem~\ref{classify}, also allowing the dephased version. In the latter case the table still has side $m$, and the active indices, those with free loops, form $G-\{0\}$. In the ordinary case all indices are active. A nonempty open subset gives the same fixed spaces as the whole torus, since the equations for a given vector are trigonometric polynomials in the torus coordinates.
+
+At an active index $a$ the loop $Q_{aa}$ ranges over all the unitaries of a maximal abelian algebra $A_a$. Each off-diagonal entry belongs to the algebras at both active ends. All the off-diagonal entries commute with one another. Indeed for at least $3$ active indices the intersections $A_i\cap A_j$, $i\ne j$, are diagonal in the coordinates of Theorem~\ref{tree}. For just $2$ active indices the intersection is scalar. In both cases one can prescribe an entire column $p$ to be $1$, by choosing one orientation on each of its opposite pairs and putting $Q_{pp}=1$. The other loops are still independent.
+
+\begin{samepage}
+\begin{lemma}\label{toruswords}
+For an extremal torus the fixed space is a subspace of the scalar fixed space. A balanced orbit survives precisely when its word is $1$ for every starting vertex, every translation of the colors, every $\delta$ and every table of the torus.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+On a surviving orbit all the coefficients are nonzero. The word in Lemma~\ref{walktest} is thus a scalar independent of the table. Multiplying one free loop by arbitrary scalar phases gives balance by the preceding exponent argument. Now set all the loops to $1$. The remaining entries commute, so the balanced product is $1$ at this point. It is consequently $1$ everywhere and the coefficients agree on the entire orbit. The converse follows by substitution.
+\end{proof}
+
+\subsection*{The first difference}
+
+Delete immediate reversals in the bipartite walk, including at the join of the last and first edges. Such deletion preserves balance and the identity test, since cyclic rotation only conjugates the product. We call the walk reduced when no such reversal remains. A balanced walk which disappears in this way passes every operator test.
+
+\begin{samepage}
+\begin{lemma}\label{twoshapes}
+A nonempty reduced balanced walk uses at least $12$ edges, counting repetitions. At length $12$ its support is $K_{2,3}$ or $K_{3,2}$. On each such support there are exactly $12$ ordered walks starting on the vertex side.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Each used edge occurs at least twice and every site of the support has degree at least $2$. A cycle alone is impossible because the walk would continue in one direction. Thus the connected support has more edges than sites. With at most $6$ edges this leaves at most $5$ sites, and the only possibilities are the $2$ graphs in the statement, with every edge used once each way.
+
+Between the $2$ sites of degree $3$ there are $3$ paths of length $2$. The walk alternates directions between these sites. Prescribe the order of the $3$ paths in one direction. Between any $2$ of these paths the return must use the third one. This gives $2\cdot 3!$ choices when starting on the smaller side. Shifting by one edge gives the same count from the other side.
+\end{proof}
+
+Here is the first of these walks. The vertices are $p,a,b$ and the colors alternate between $i$ and $j$. Writing the colors above the arrows we get
+$$p\xrightarrow{i}a\xrightarrow{j}b\xrightarrow{i}p\xrightarrow{j}a\xrightarrow{i}b\xrightarrow{j}p$$
+so the $3$ paths between $i$ and $j$ correspond to passage through $p,a,b$. Interchanging the roles of the sets gives the second shape.
+
+For each nonzero $g\in G$ we ask whether there are active indices $a,b$ with $b-a=g$ and $A_a\ne A_b$. Write $S$ for the set of differences for which the answer is yes. We have $S=-S$. Distinct maximal abelian algebras contain unitaries which do not commute with one another, since each algebra is its own commutant. The following test works even when the opposite entries have prescribed nonscalar ratios.
+
+\begin{samepage}
+\begin{proposition}\label{shapetest}
+A reduced balanced walk of length $12$ is lost from the fixed space of an extremal torus exactly when some difference of its vertices belongs to $S$. Only the vertices on the first side of the bipartite graph enter this condition.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+If there is no such difference, at each translation the active columns used by the walk have a common diagonal algebra. Any inactive column is the identity column of the dephasing, with all entries equal to $1$. Balance then gives the identity test. Otherwise translate the vertices so that $a,b$ occur with distinct algebras. We need to find just one failed test. We may rotate the walk cyclically or reverse it, since this preserves the identity test.
+
+Suppose first that the vertices are $p,a,b$ and the colors alternate as in the picture. Make column $p$ equal to $1$. Translate the colors so $i=a$, and choose $\delta\ne0$ so that $j=b$ or $j-\delta=b$. When $j=b$ any nonzero $\delta$ works. Write
+$$X=D_i(a)^*D_j(a),\qquad Y=D_i(b)^*D_j(b)$$
+for this choice. The product is $XY^*X^*Y$ by multiplication along the walk. Holding all off-diagonal entries fixed, $X$ is a fixed unitary in $A_a$ times $Q_{aa}$ to the power $-1-\mathbf{1}_{j-\delta=a}$. The exponent of $Q_{bb}$ in $Y$ is $1$ or $2$ when $j=b$, and $-1$ when $j-\delta=b$. Thus $X,Y$ range independently over the unitary groups of $A_a,A_b$, since taking any nonzero power is onto on a torus. They need not commute.
+
+Now the vertices alternate between $a,b$ and the colors repeat a list of $3$ distinct indices. Put $T_l=D_l(a)D_l(b)^*$. Starting at $a$, with colors $i,j,k,i,j,k$, the product is
+$$T_i T_j^{-1} T_k T_i^{-1} T_j T_k^{-1}$$
+which is the commutator of $T_iT_j^{-1}$ and $T_kT_j^{-1}$. We can choose the order $i,j,k$ arbitrarily by rotation through an even number of steps and reversal. Translate the colors so that $i=a$ and choose $j$ from the other $2$ so that $j\ne b$. Set $\delta=j-b$. Then $j-\delta=b$ and $i-\delta\ne b$.
+
+Choose all off-diagonal cells in columns $a,b$ equal to $1$ except possibly one of $Q_{ab},Q_{ba}$. This exception lies in $A_a\cap A_b$, so its factors are central in the algebra generated by these $2$ columns and cancel by balance. Up to such factors we have, with $A=Q_{aa}$ and $B=Q_{bb}$,
+$$T_i=A,\qquad T_j=B,\qquad T_k=A^{-u}B^{-v},\qquad u=\mathbf{1}_{k-\delta=a},\quad v=\mathbf{1}_{k=b}$$
+because $k$ is distinct from $i,j$. Take $A=e^{itL}$ and $B=e^{itM}$ for self-adjoint $L\in A_a$, $M\in A_b$ with $LM\ne ML$. The derivatives at zero of the $2$ factors of the commutator are $i(L-M)$ and $-i(uL+(v+1)M)$. Hence the coefficient of $t^2$ in the commutator is $(1+u+v)(LM-ML)$, which is nonzero. This gives the required failure.
+\end{proof}
+
+To count the losses, recall the tree of Theorem~\ref{tree}. If there are at least $3$ active indices, choose a color $a$ occurring on an edge. Then $A_a$ has a nondiagonal matrix in the tree coordinates. It differs from every other $A_b$, since their intersection is diagonal. This observation will also explain the exception when the axes are fixed.
+
+\begin{samepage}
+\begin{theorem}\label{sixgap}
+Let $m\ge3$, $d\ge2$ and let $c_k^0$ be the scalar moments of Proposition~\ref{balance}. For any extremal torus the fixed spaces agree with the scalar ones through degree $5$. In degree $6$ we have
+$$c_6^0-c_6=2(m-1)^2(m-2)$$
+without fixed axes. With fixed axes the same formula holds except when $S$ misses a nonzero element. Then the loss is $(m-1)(m-2)(2m-3)$. This can occur only if the missed element has order $2$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+By Lemma~\ref{twoshapes} all shorter balanced walks reduce to the empty walk. Without fixed axes every difference is attained from the distinguished color $a$ above. With fixed axes and $m=3$ the $2$ active indices have distinct algebras and give both nonzero differences. For larger $m$ use $a$ again. For a nonzero difference $g$ we may use $a+g$ or $a-g$ as the other index, unless both are zero. Thus the only possible omission is $g=a=-a$. In particular every triple contains a difference in $S$.
+
+If all differences occur, the $2$ shapes together give
+$$\frac{24}{m^2}\binom m2\binom m3=2(m-1)^2(m-2)$$
+lost orbits by Proposition~\ref{shapetest}. Here $12$ choices of walk for each support are divided by $m^2$ for the independent translations of colors and vertices. If $g$ is missing, we retain all the walks with just $2$ vertices of difference $g$. They give
+$$\frac{12}{m^2}\,\frac{m}{2}\binom m3=(m-1)(m-2)$$
+orbits, giving the second formula.
+\end{proof}
+
+Take for instance a single distinguished basis at $a$ and the same different basis everywhere else on the active set, the $2$ diagonal algebras having scalar intersection. This is extremal. With identity axes and $a$ of order $2$, every active pair at difference $a$ avoids the distinguished site. For $G=\mathbb Z_4$ this gives a loss of $30$ with $a=2$, compared with $36$ with $a=1$.
+
+For an independent count of what remains, the walks reducing to the empty walk lift to returns on the $m$-regular tree. Indeed one obtains this tree by keeping the reduced path from a fixed vertex, deleting the last edge whenever it is traversed backwards. Let $R_k$ count these returns at length $2k$ divided by $m$ for the color translations. The distance from the root increases or decreases by one. On increasing it there are $m$ choices at the root and $m-1$ elsewhere. In particular
+$$R_6=\sum_{j=1}^6 b_j m^{j-1}(m-1)^{6-j},\qquad (b_1,\ldots,b_6)=(42,42,28,14,5,1)$$
+where $b_j$ counts the paths from $0$ to $0$ of length $12$ staying at height at least $0$ with $j$ upward steps from $0$. These numbers follow by starting at height $0$, adding one to the count of such steps on leaving $0$ and discarding steps below $0$. The ordinary extremal case gives $c_6=R_6$, hence the following values.
+$$\begin{array}{|c|r|r|r|}\hline
+m^2&c_6^0&R_6&c_6^0-R_6\\ \hline
+9&7949&7941&8\\
+16&48874&48838&36\\
+25&185289&185193&96\\
+36&530726&530526&200\\ \hline
+\end{array}$$
+The program \texttt{walks.py} also checks the losses directly in the examples with $m=3,4$ by testing words with independent loop variables in $2$ bases, as explained below.
+
+We will need to know when a word in $2$ variable unitaries can be identically $1$. A calculation in dimension $2$ suffices, even if the unitaries belong to much larger matrix algebras.
+
+\begin{samepage}
+\begin{lemma}\label{freepair}
+Let $A,B$ vary independently in the unitary groups of $2$ distinct maximal abelian subalgebras of $M_d(\mathbb C)$. A word in $A,B$ and their inverses is identically $1$ exactly when it reduces to the empty word by cancelling adjacent inverses.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Choose one line from each basis, distinct and nonorthogonal. This is possible since otherwise the bases agree up to phases and permutations. Let $P,Q$ be their projections. In the first algebra we can take $A=1+(z-1)P$, and in the second $B=1+(w-1)Q$. The span of the $2$ lines reduces both matrices. On this plane we have $2$ bases with all cross scalar products nonzero.
+
+Group a nonempty reduced word into alternating nonzero powers. On the plane expand each power of $A$ as $z^j P+(1-P)$ and similarly for $B$. To maximize the sum of the $2$ exponents one must take the first term in every positive power and the second in every negative power. This uniquely chosen monomial has nonzero coefficient, a product of rank $1$ projections with nonzero successive overlaps. If there is a positive power this monomial is nonconstant. Otherwise take the inverse word. Thus the original word cannot be identically $1$.
+\end{proof}
+
+The same test works for several independent variables in each of $2$ bases. Combine successive factors from the same basis, adding exponents separately for each variable and deleting zero exponent lists. For any remaining finite word take integer powers of one variable in each basis, choosing the powers off the finitely many hyperplanes where one of the exponent sums vanishes. We have reduced the question to the lemma. This justifies the reduction with separate loop variables in \texttt{walks.py}.
+
+We apply the lemma first to the order $9$ example. Here there is no restriction on the angle between the bases. In larger size one can even allow common lines, provided the bases do not coincide as unordered systems of lines.
+
+\begin{samepage}
+\begin{theorem}\label{angle}
+Let $G=\mathbb Z_3$, $Q_{11}=A$, $Q_{22}=B$, $Q_{12}=Q_{21}=z1$, with identity axes. Let $A,B$ vary independently in $2$ fixed diagonal algebras in $M_d(\mathbb C)$, each maximal abelian, and let $z$ vary independently on the circle. The Hopf image is the same for all distinct pairs of these algebras, in every size $d\ge2$. For coincident algebras it equals the scalar one. The $2$ cases have identical fixed spaces through degree $5$ and different fixed spaces in degree $6$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+The scalar subfamily forces balance, and for coincident bases this suffices. For distinct bases, on each balanced walk the powers of $z$ cancel. By Lemma~\ref{freepair} the only remaining test is free reduction of a word in $A,B$ for every translation and every $\delta$. Thus all distinct pairs give the same fixed spaces in every degree, including the case of the $5$-torus in Section 3. These spaces determine the Hopf image on the given row labels by compact quantum group reconstruction \cite{wor}, since the fundamental magic unitary is self-conjugate and generates the algebra.
+
+The degree assertion follows already from Theorem~\ref{sixgap} applied in size $2$. Concretely, take the vertices $0,1,2,0,1,2,0$ with colors $1,0,1,0,1,0$. This walk is balanced. At $\delta=1$, the $3$ values of $D_1$ are $1,A,z$ and those of $D_0$ are $1,\bar z,B^*$. For these $6$ steps the product is
+$$A^*(\bar z B)\,z\,z\,(A\bar z)B^*=A^*BAB^*$$
+which need not be $1$. Taking $t$ from this walk and $f_t$ equal to the indicator of its color orbit gives an explicit lost vector.
+\end{proof}
+
+For a finite check the program \texttt{words.py} enumerates the fixed-space dimensions in degrees one through $6$. It gives
+$$\begin{array}{|c|rrrrrr|}\hline
+ k&1&2&3&4&5&6\\ \hline
+ \text{Coincident bases}&1&5&29&181&1181&7949\\
+ \text{Distinct bases}&1&5&29&181&1181&7941\\ \hline
+\end{array}$$
+by fixing the first color and first vertex at zero and enumerating the other $2k-2$ indices. These small differences in the first few degrees leave open the question of what happens to the growth of the moments.
+
+\section{Coverings and coamenability}
+
+At order $9$ the $2$ answers for the sixth moment differ by about one part in a thousand. We will see that the growth rates of the moments are strictly different. The distinction comes from a pair of free generators. To find them we keep track of the products along all walks, including the ones which fail the fixed vector test.
+
+Write $\chi=\sum_i u_{ii}$ for the main character of a quantum permutation group on $N$ points. Each term is a projection, so $0\le\chi\le N$. With $h$ the Haar state we have
+$$c_k=h(\chi^k)=\dim\operatorname{Fix}(u^{\otimes k})$$
+by taking the trace of the Haar projection. In particular $c_k^{1/k}$ tends to the top of the support of the law of $\chi$. Recall that coamenability means that the counit extends to the reduced algebra, the completion in the Haar representation. By the Kesten criterion of \cite{kesten} this is equivalent to
+$$\lim_{k\to\infty} c_k^{1/k}=N$$
+for the fundamental magic unitary. Indeed at the counit the character has value $N$. Conversely, if the character reaches $N$ in the reduced spectrum, a state attaining $N$ on it takes value $1$ on every diagonal generator and $0$ on all the others. Since these are projections, the state then agrees with the counit on every word.
+
+We describe the graph for computing the moments. For the scalar case compare the Gram matrix formula of \cite{bb} and the abelian covering in \cite{blowup}. Take a family of tables of side $m$ containing the all-identity table, or an extremal torus as in Lemma~\ref{toruswords}. Combine the tests of Section 10 in an edge label
+$$L_{ri}=\left(D_{i+h}^\delta(r+l)\right)_{h,l,\delta,Q}$$
+where $h,l,\delta$ run over $G$ and $Q$ runs over the family. We multiply these lists coordinate by coordinate. Only the abstract group they generate will be used. In particular even for a continuous family the graph below is countable.
+
+Start at vertex $0$ with product $1$. From vertex $r$ with product $g$ we can go to color $i$ with product $gL_{ri}$, and from there back along the same edge by multiplying by $L_{ri}^*$. Keep all the points reached this way. The resulting connected graph covers $K_{m,m}$ in the elementary sense that at each point its $m$ neighbors project bijectively to the $m$ neighbors below. Write $\Gamma$ for the group of products along closed walks based at vertex $0$ downstairs. Thus $\Gamma$ acts by multiplication on the left on the products upstairs.
+
+\begin{samepage}
+\begin{theorem}\label{covering}
+For a family of signed type III tables containing the all-identity table, or for an extremal torus, let $p_{2k}$ be the probability of return to the starting point in $2k$ steps of the uniform walk on this cover. The Hopf image on the $m^2$ rows has moments
+$$c_k=m^{2k-1}p_{2k}\qquad(k\ge1)$$
+and is coamenable exactly when the discrete group $\Gamma$ is amenable. It is finite exactly when $\Gamma$ is finite, and then its order is $m^2|\Gamma|$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+A return requires a closed walk downstairs with product $1$ in every coordinate of the label. By Lemmas~\ref{walktest} and \ref{toruswords} this is precisely the survival test. We have already fixed the first vertex. Each surviving orbit occurs $m$ times, once per translation of the colors. The $m^{2k}$ walks from the starting point are equiprobable, proving the formula.
+
+Let $P$ denote the averaging operator on the vertices and colors upstairs, with counting measure. It is a self-adjoint contraction. We have
+$$\lim_{k\to\infty}p_{2k}^{1/(2k)}=\|P\|$$
+by connectedness. Indeed the limit at a given point is the largest absolute value in the support of its spectral measure. Going to any other point by a fixed path and returning along its reverse shows that all these limits agree. The point masses span a dense subspace, so their spectral supports together detect the norm.
+
+Here are details of the amenability argument, to allow for the finitely many kinds of points on the graph. Use a spanning tree downstairs to choose a lift of each point. Every other lift is the left translate of this one by a unique element of $\Gamma$, as seen by returning along the tree. In these coordinates the tree edges keep the group element unchanged. Each remaining edge acts on the right by a fixed generator, its reverse by the inverse. These generate $\Gamma$ by insertion of the tree paths.
+
+If $\Gamma$ is amenable, take finite sets almost invariant under these right translations and use the same set on all $2m$ copies. Their normalized indicators have scalar product with their $P$-images tending to $1$. Conversely, if $\|P\|=1$, take unit vectors $f$ with $\langle Pf,f\rangle$ tending to $1$, using absolute values if necessary. Since
+$$1-\langle Pf,f\rangle=\frac{1}{m}\sum_{\{v,w\}}|f(v)-f(w)|^2$$
+over unoriented edges upstairs, the restrictions to the $2m$ copies approach one another in norm along the tree edges. Each has norm tending to $1/\sqrt{2m}$. The other edges now show that after normalization a single restriction is almost invariant under each generator. Squaring absolute values gives probability densities almost invariant in the sum norm by Cauchy-Schwarz. Integrating the symmetric differences of their superlevel sets gives the corresponding norm differences, whereas integrating the sizes of the sets gives $1$. Some finite nonempty level sets therefore have arbitrarily small total relative boundary. This proves amenability by the criterion of F{\o}lner \cite{folner}. The moment formula and the character criterion give the asserted equivalence.
+
+Finally $P^2$ on the vertex side is positive, and its powers converge strongly to the projection onto its fixed vectors. They are the constants on this side by connectedness and the equality case of averaging. Hence $p_{2k}$ tends to $1/(m|\Gamma|)$ if $\Gamma$ is finite and to zero otherwise. To interpret this limit put $e=\mathbf{1}_{\{N\}}(\chi)$ in the Haar von Neumann algebra, $N=m^2$. Then
+$$h(e)=\lim_{k\to\infty}\frac{c_k}{N^k}$$
+and $u_{ij}e=\delta_{ij}e$ by the projection relations. In particular $xe=\varepsilon(x)e$ for every representative function $x$, with $\varepsilon$ the counit.
+
+The irreducible characters are orthonormal by the Peter-Weyl theorem \cite{pw}. Their closed span contains $e$ since $(\chi/N)^k$ tends to $e$ in the Haar square norm. For an irreducible character of dimension $d_\alpha$ its coefficient in $e$ is $d_\alpha h(e)$. Thus if $h(e)>0$, Parseval gives
+$$\sum_\alpha d_\alpha^2=\frac{1}{h(e)}$$
+which is then the dimension of the function algebra. Conversely for a finite quantum group the Haar state is faithful and the counit shows that $N$ is an eigenvalue, so $h(e)>0$. This gives the order formula.
+\end{proof}
+
+For the scalar family of Proposition~\ref{balance} the group is free abelian of rank $(m-1)^2$. Indeed its closed products are determined exactly by the signed counts on edges. Count matrices with vanishing row and column sums are generated freely by the rectangles using the first row and column. The scalar asymptotic in \cite{blowup} therefore gives in our notation
+$$c_k^0\sim\frac{m^{m(m-1)}}{m^2}\,\frac{m^{2k}}{(4\pi k)^{(m-1)^2/2}}$$
+since the balance test gives precisely the generic scalar moments. Also, at $m=2$ the base graph is just a cycle. Its loop group is cyclic in every covering, so a change of bases on an extremal torus in this size cannot destroy coamenability.
+
+\subsection*{Two free generators}
+
+At $m\ge3$ we can go from a given vertex to $2$ others. By making the corresponding loop matrices move independently we obtain $2$ products which generate a free group. The following estimate keeps track of how often the walk can use them.
+
+\begin{samepage}
+\begin{theorem}\label{gap}
+For every extremal torus of side $m\ge3$ with full matrix coefficients of size $d\ge2$ at some point, with or without prescribed identity axes, we have
+$$c_k\le\frac{1}{m}\left(m^4-4+2\sqrt3\right)^{k/2}\qquad(k\ge1)$$
+for the Hopf image on the rows. In particular it is not coamenable. The same holds for any nonempty open patch of the torus.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Choose active indices $a,b$ with $A_a\ne A_b$. These exist because the common intersection is scalar. Choose a third index $p$, taking $p=0$ in the dephased case. In the graph downstairs consider the $2$ circuits
+$$p\to p_{\rm color}\to c\to c_{\rm color}\to p,\qquad c=a,b$$
+with the subscripts distinguishing the $2$ copies of $G$. On tables with column $p$ equal to $1$ the corresponding products, at any fixed $\delta\ne0$ and zero translations, are
+$$D_p(c)^*D_c(c)=Q_{p-\delta,c}Q_{pc}^*Q_{cc}Q_{c-\delta,c}^*$$
+by the definition of the edge labels. All factors belong to $A_c$. Fixing the off-diagonal entries we get a constant times the loop $Q_{cc}$ to power $1$ or $2$. Thus these products vary independently over the unitary groups of $A_a,A_b$. By Lemma~\ref{freepair} no nonempty reduced word in the $2$ circuit labels can be the identity. At any vertex $r$ use the same circuits with the vertex indices translated by $r-p$ and the colors unchanged. The label coordinate $l=p-r$ gives the identical argument.
+
+On the vertex side take the fourth power of the averaging operator. Among the $m^4$ paths from each point retain these $2$ circuits and their reverses. They act by right multiplication within each fiber. By freeness their adjacency operator is a disjoint sum of adjacency operators of $4$-regular trees. Its norm is at most $2\sqrt3$. Indeed root each tree and sum
+$$2|f(v)f(w)|\le\frac{|f(v)|^2}{\sqrt3}+\sqrt3\,|f(w)|^2$$
+over edges from a parent $v$ to a child $w$. Each nonroot site has $3$ children and one parent, and the root has $4$ children.
+
+The remaining path counts are symmetric and have every row sum $m^4-4$, so their operator norm is at most $m^4-4$. Consequently on this side
+$$\|P^2\|^2=\|P^4\|\le\frac{m^4-4+2\sqrt3}{m^4}$$
+and $p_{2k}\le\|P^2\|^k$. Use Theorem~\ref{covering} and the character criterion to conclude. The argument for open patches follows from the trigonometric polynomial observation in Section 10.
+\end{proof}
+
+Transposing the Hadamard matrix exchanges the table indices and conjugates the scalar Fourier factors. The same argument applies with the conjugate pairing and the transposed table, so the column group has the same bound. Moreover the analytic specialization theorem in \cite{random} applies to the present tori since their entries are trigonometric polynomials, with the column permutation in Section 1 leaving the row model unchanged up to conjugation. Thus outside a countable union of proper real analytic zero sets one table already gives the Hopf images of the entire torus. This assertion about a generic point leaves room for very different groups at special choices of the phases.
+
+\subsection*{The sign grid}
+
+We return to the dephased example of order $9$ with $2$ fixed bases in $\mathbb C^2$. What happens if we keep only the $32$ tables obtained by giving the $5$ phases independent signs? The angle between the bases now matters, even though we are keeping the same set of parameters for each angle.
+
+Let $\theta$ be the smaller angle between a line of the first basis and the lines of the second, so $0\le\theta\le\pi/4$. Up to conjugation we can use the reflections
+$$S=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad T=\begin{pmatrix}\cos 2\theta&\sin 2\theta\\\sin 2\theta&-\cos 2\theta\end{pmatrix}$$
+with $A$ ranging over $\pm I,\pm S$ and $B$ over $\pm I,\pm T$. Put $R=ST$. Its eigenvalues are $e^{\pm 2i\theta}$. The parameter that enters the answer is the order of the rotation $R^2$.
+
+\begin{samepage}
+\begin{theorem}\label{signtheorem}
+For the sign grid of order $9$ let $n$ be the order of $e^{4i\theta}$ in $\mathbb T$. The Hopf image is coamenable for every $\theta$. If $\theta/\pi$ is rational it is finite of order $144n^9$. Otherwise it is infinite and the group $\Gamma$ of loop products contains a copy of $\mathbb Z^9$ of index $16$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Use the graph of Theorem~\ref{covering}, with the $3$ vertices $r$ on one side and the $3$ colors $i$ on the other. The $5$ edges with $i=0$ or $r=0$ form a spanning tree. Each remaining edge closes a circuit of length $4$. Denote the products
+$$g_j=L_{00}L_{r0}^*L_{ri}L_{0i}^*,\qquad (i,r)=(1,1),(1,2),(2,1),(2,2)$$
+in this order by $g_1,\ldots,g_4$. They generate $\Gamma$. Indeed inserting the tree path back to the root and its reverse between consecutive steps reduces any closed walk to a product of these circuits and their reverses.
+
+First record the parity of the number of occurrences of each generator, with either orientation. We claim that this gives a well-defined map from $\Gamma$ onto $\mathbb Z_2^4$. To see this, consider a word giving the identity, and let $b_{ir}$ count modulo $2$ the uses of edge $(i,r)$ in the corresponding walk. At every vertex the sum of the incident counts is zero. Set $A=-I$, $B=I$, $z=1$. At $\delta=1$ the sign in coordinate $(h,l)$ has exponent
+$$b_{1-h,1-l}+b_{2-h,1-l}$$
+modulo $2$. Thus the $3$ counts at each $r$ agree and their sum is zero, so they all vanish. On the $4$ edges outside the tree these counts are exactly the $4$ parities. Conversely any choice of the parities occurs by using the corresponding generators once.
+
+Let $K$ be the kernel of this map. All edge counts of a word in $K$ are even. Each edge factor is an involution since the entries of a column commute. Thus coordinates with either $A$ or $B$ scalar are trivial on $K$. In the other coordinates changing any of the signs in front of $S,T$ or changing $z$ leaves the product unchanged. We can take $A=S,B=T,z=1$. The sector $\delta=0$ gives the identity, and $\delta=2$ repeats $\delta=1$ with $h$ replaced by $h+1$, since reversing the order of $2$ entries in the same column does nothing.
+
+We have kept just $9$ coordinates, indexed by $\alpha=(h,l)$ in $\mathbb Z_3^2$. In each one a word in $K$ contains even numbers of both $S$ and $T$. Cancelling adjacent equal letters therefore leaves a power of $R^2$. Consequently $K$ embeds in $\langle R^2\rangle^9$. The point is to see that these $9$ rotations can be made independently.
+
+Compute first with formal reflections, imposing just $S^2=T^2=I$, so that
+$$(R^u S^e)(R^v S^f)=R^{u+(-1)^e v}S^{e+f}$$
+with the last exponent taken modulo $2$. Write $g_j$ in coordinate $\alpha$ as $R^{u_j}S^{e_j}$, suppressing $\alpha$ in this notation. For example, at $h=l=0$ the $4$ products are $S,T,S,I$. The following table gives all the exponents by the same multiplication.
+$$\begin{array}{|c|c|rrrr|}\hline
+(h,l)& e_1 e_2 e_3 e_4 & u_1&u_2&u_3&u_4\\ \hline
+(0,0)&1110&0&-1&0&0\\
+(0,1)&0111&-1&0&0&0\\
+(0,2)&1001&-1&-1&0&-2\\
+(1,0)&0111&0&-1&0&-1\\
+(1,1)&1001&1&0&1&0\\
+(1,2)&1110&-1&-1&-1&1\\
+(2,0)&1001&0&0&0&-1\\
+(2,1)&1110&0&0&1&0\\
+(2,2)&0111&0&-2&-1&-1\\ \hline
+\end{array}$$
+Here each binary string lists the $4$ exponents separately. For the squares $g_j^2$ and commutators $g_jg_kg_j^{-1}g_k^{-1}$ the exponents of $R^2$ are respectively
+$$u_j(1-e_j),\qquad u_j e_k-u_k e_j$$
+by the multiplication rule. Form the $9$ by $10$ integer matrix of these exponents, taking the $4$ squares first and then the $6$ pairs $j<k$ in lexicographic order. The first $9$ columns have determinant $1$, by elimination. The program \texttt{signs.py} derives the table directly from the entries and checks this determinant over the rationals.
+
+Products of these $9$ elements and their inverses therefore realize every integer vector of powers of $R^2$, even before imposing a finite order. This proves $K=\langle R^2\rangle^9$. In particular $\Gamma$ has an abelian subgroup of index $16$, so it is amenable. If $n$ is finite we have $|\Gamma|=16n^9$. Theorem~\ref{covering} gives the assertion in both cases.
+\end{proof}
+
+For equal bases we get order $144$. For the Walsh basis $\theta=\pi/4$ we have $R^2=-I$, so the loop group has $8192$ elements and the quantum group has order $73728$. These orders refer to the symmetry obtained from all the sign choices together.
+
+At an irrational angle we can also compute the growth of the moments. The $9$ independent rotations are now responsible for a factor $k^{-9/2}$. We give the leading constant to make the comparison with the finite case precise.
+
+\begin{samepage}
+\begin{corollary}
+If $\theta/\pi$ is irrational, the dimensions $c_k$ of the fixed spaces of the sign grid satisfy
+$$c_k\sim\frac{2332800^{3/2}}{144}\,\frac{9^k}{(4\pi k)^{9/2}}$$
+as $k$ tends to infinity.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Divide the cover by left multiplication by $K=\mathbb Z^9$. There remain $16$ copies of each vertex and color, indexed by $q\in\mathbb Z_2^4$. Use the paths in the spanning tree to identify these copies. Tree edges preserve $q$, and the $j$th remaining edge adds the $j$th coordinate vector. Choosing a lift of each of the $96$ points gives an integer displacement $t_{vw}\in\mathbb Z^9$ on each of the $144$ edges oriented from vertex $v$ to color $w$.
+
+Take the Fourier transform on $\mathbb Z^9$, with $x\in[-\pi,\pi]^9$. The transition from one side to the other is now a $48$ by $48$ matrix $B_x$ with entries $e^{i\langle x,t_{vw}\rangle}/3$ on the edges and zero elsewhere. The return probability in $2k$ steps is the integral of the root diagonal of $(B_x B_x^*)^k$ for normalized Lebesgue measure. Its largest eigenvalue $\lambda(x)$ can reach $1$ only at $x=0$. Indeed equality in averaging would require the phases to cancel around every circuit, and the circuit displacements generate $\mathbb Z^9$ by connectedness of the cover. At zero this eigenvalue is simple, with constant eigenvector, since the walk in $2$ steps is connected and has positive diagonal.
+
+Near zero write $\lambda(x)=1-\langle Hx,x\rangle+O(|x|^3)$. We have
+$$\langle Hx,x\rangle=\frac1{144}\min_{\phi}\sum_{vw}(\langle x,t_{vw}\rangle+\phi_v-\phi_w)^2$$
+where $\phi$ runs over real functions on the $96$ points. Indeed $1-\sqrt{\lambda(x)}$ is the minimum over unit vectors $f$ of the sum of $|f_v-e^{i\langle x,t_{vw}\rangle}f_w|^2/3$ over the edges. Expand at the constant $1/\sqrt{96}$. The first order correction can be taken purely imaginary since the real part only adds squares of differences. Writing the correction as $-i\phi/\sqrt{96}$ and squaring the eigenvalue gives the formula. This expansion is justified by simplicity, which gives a smooth minimizing vector near zero, and conversely every imaginary correction is allowed to first order.
+
+We compute the minimum using the $3$ distinct binary rows $e$ in the table. On coordinate $\alpha$ with row $e$, conjugation by a lift of $q$ acts by the sign $(-1)^{\langle e,q\rangle}$. Up to a difference of functions on the endpoints, the displacement on the $j$th edge is therefore
+$$\frac{1}{2}(-1)^{\langle e,q\rangle}u_j$$
+in this coordinate, and zero on tree edges. Indeed if the chosen representative of $q$ has rotation exponent $b_q$ in powers of $R$, right multiplication by $g_j$ adds the signed $u_j$. Subtract the exponent of the next representative and divide by $2$ to use powers of $R^2$. The terms in $b_q/2$ disappear in the minimum.
+
+The characters of $\mathbb Z_2^4$ are orthogonal, so the minimum splits into $3$ problems, one per row $e$. For a given $e$ take the $9$ by $3$ matrix $A$ with rows indexed by the original edges. Its tree rows vanish, and row $j$ off the tree contains the $3$ numbers $u_j$ with this $e$. Let $M$ send $6$ real values on the original vertices and colors to their differences on the tree edges and to $\phi_r-(-1)^{e_j}\phi_i$ on edge $j$, using separate values on the $2$ sides. This matrix has rank $6$ since the tree is connected and some $e_j=1$. The corresponding block of $H$ is
+$$\frac1{36}A^t\left[I-M(M^tM)^{-1}M^t\right]A=\frac1{360}\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}$$
+by substitution from the table, checked in \texttt{signs.py}. The factor is $16/(4\cdot144)$ from summing over $q$ and squaring the half displacement.
+
+Thus $\det H=2332800^{-3}$. The leading spectral projection has root diagonal $1/48$ at zero. Outside a neighborhood of zero the integral decays exponentially, and near zero the substitution $x=y/\sqrt{k}$ gives the Gaussian integral. In particular
+$$p_{2k}\sim\frac{1}{48\sqrt{\det H}\,(4\pi k)^{9/2}}$$
+since the positive definite quadratic form gives a Gaussian bound after rescaling. Now $c_k=9^k p_{2k}/3$ by Theorem~\ref{covering}.
+\end{proof}
+
+Thus a grid of $32$ tables already gives infinitely many finite orders and an infinite coamenable example. The angle decides whether the $9$ rotation coordinates are periodic.
+
+\subsection*{Higher roots in the Walsh example}
+
+We can now ask whether every finite grid gives a coamenable Hopf image. This is already false on the grid of cube roots. We can decide the question for every level of the Walsh example.
+
+\begin{samepage}
+\begin{theorem}\label{rootgrid}
+In the dephased order $9$ family with the standard and Walsh bases, allow the $5$ phases to vary independently among the $q$th roots of unity, $q\ge2$. The Hopf image of the grid is finite for $q=2,4$ and noncoamenable for all other $q$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Put $w=e^{2\pi i/q}$ and let $W$ be the Walsh matrix of Section 3. Up to scalar powers of $w$ the possible $A,B$ are the powers of
+$$U=\operatorname{diag}(1,w),\qquad V=WUW^*$$
+respectively. The group generated by these $2$ unitaries is a quotient of the loop group $\Gamma$. Indeed take $\delta=1$, zero translations and the table with $A=U$, $B=V$, $z=1$. The first $2$ circuits in the proof of Theorem~\ref{signtheorem} have products $U,V$, as is seen directly from $D_0(1)=1$, $D_1(1)=U$, $D_0(2)=V^*$ and $D_1(2)=1$. All other circuits in this coordinate have values in the group they generate.
+
+Conjugation on the traceless self-adjoint $2$ by $2$ matrices identifies the projective action with rotations of real $3$-space. More explicitly use the orthonormal basis for the normalized trace given by
+$$\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}0&-i\\i&0\end{pmatrix}$$
+so that $U,V$ act by rotations through angles of absolute value $2\pi/q$ around the first and second axes. For $q=2,4$ they are signed permutations. The determinants also have finite order, so the scalar kernel of this action on the generated group is finite. Adjoining $wI$ still gives a finite group. Since the grid is finite, all edge labels together belong to a finite product of these groups, proving finiteness by Theorem~\ref{covering}.
+
+For all other $q$ the determinant-one matrix $w^{-1}UV$ has trace
+$$\frac{(1+w)^2}{2w}=1+\cos\left(\frac{2\pi}{q}\right)$$
+which is not an algebraic integer. Indeed the cosine is nonzero with absolute value strictly below $1$, and all its conjugates have absolute value at most $1$. Its norm cannot be a nonzero integer. Thus $UV$ has infinite projective order, since finite projective order would give finite order after determinant normalization.
+
+The closure of the projective group contains the full rotation circle on the axis of this infinite order element. The $2$ original rotations have no common invariant real line, since neither angle is $0$ or $\pi$ and their axes differ. Hence a conjugate circle has a different axis. These circles generate $SO_3$ as a closed group. Indeed the $2$ infinitesimal rotations and their bracket span the Lie algebra, by the cross product description.
+
+By the Tits alternative \cite{tits}, the rotation group generated by the $2$ elements contains a free group on $2$ generators. Otherwise it would have a solvable subgroup of finite index. Its closure would still be solvable by continuity of commutators and of finite index in $SO_3$, which is connected and has simple Lie algebra. Thus a quotient of $\Gamma$ is nonamenable. Theorem~\ref{covering} finishes the proof.
+\end{proof}
+
+\subsection*{From the grids to the torus}
+
+The grids of third and fourth roots are not nested. On the other hand, if $q$ divides $q'$ then every table on the first grid occurs on the second one. Denote by $c_k(q)$ the dimension of the fixed space in degree $k$, using $q=\infty$ for the torus, and write $\rho_q$ for the top of the spectrum of the character in the Haar representation. We have
+$$c_k(\infty)\le c_k(q')\le c_k(q),\qquad \rho_\infty\le\rho_{q'}\le\rho_q$$
+by inclusion of the tests and passage to the limit of the $k$th roots. Thus the endpoints converge along any increasing chain for divisibility. Why should the limit be $\rho_\infty$?
+
+For each fixed $k$ the moment on a sufficiently fine grid is exactly the moment on the torus. This follows by Fourier inversion, since the word tests in degree $k$ involve only finitely many powers of the phases. But to get the endpoint we have to let $k$ tend to infinity. A small amount of spectral mass near $9$ could disappear in the limit of the measures. We will rule this out by estimating a norm.
+
+\begin{samepage}
+\begin{theorem}\label{gridlimit}
+For the Walsh family of order $9$ with identity axes, the full grids of $q$th roots satisfy
+$$0\le \rho_q-\rho_\infty=O\left(\frac{\log q}{q}\right),\qquad \rho_\infty<9$$
+as $q$ tends to infinity through all integers.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+We will use $3$ walks. The first $2$ are the walks of Theorem~\ref{covering} for the torus and the grid. For the third we keep just $9$ tests from the grid and forget scalar multiples in each test. Take $A=U$, $B=V$, $z=1$ as in the proof of Theorem~\ref{rootgrid}, with $\delta=1$ and all $9$ translations $(h,l)$. Every edge in each of these tests carries one of the rotations
+$$1,\quad u,\quad u^{-1},\quad v,\quad v^{-1}$$
+where $u,v$ are the images of $U,V$ in $SO_3$. Indeed the first column of $Q$ is constant and each of the other columns contains just one nonidentity entry. Write $P_\infty,P_q,P$ for the $3$ averaging operators. Dropping tests can only add returns. Consequently
+$$\rho_\infty=9\|P_\infty\|^2\le\rho_q=9\|P_q\|^2\le 9\|P\|^2$$
+by the return formula. The strict inequality $\rho_\infty<9$ follows from Theorem~\ref{gap}. We compare the outer terms in $2$ steps.
+
+\medskip
+\noindent\textit{Short walks.} We claim that for a walk of length less than $q/4$ the $9$ rotation tests already detect exactly the returns for the torus. We can suppose $q>8$. Put $L=\operatorname{lcm}(4,q)$ and use the group generated by rotations through $2\pi/L$ about the first $2$ axes. By Radin and Sadun \cite{radin} it is
+$$G_L=D_L*_{D_4}S_4$$
+where $D_L$ is generated by the first rotation and a half turn about the second axis, and $S_4$ is the rotation group of the cube. Their common subgroup $D_4$ consists of the cube rotations preserving the first axis as an unoriented line.
+
+The point of this description is that a nonempty alternating product from the $2$ factors, with every factor outside $D_4$, cannot belong to $D_4$. Choose a cube rotation $s$ interchanging the axes, so $v=su^{\pm1}s^{-1}$. In a freely reduced word of length less than $q/4$, every run of the same letter gives a power with exponent $a$ satisfying
+$$0<|a|<\frac q4,\qquad u^a\in D_L-D_4$$
+since a nonzero rotation through less than a quarter turn cannot preserve the cube. Replacing the runs of $v$ by their conjugate expressions gives an alternating product as above, since $s$ lies outside $D_4$. Thus a word of this length passing the test must reduce to the empty word by cancelling adjacent inverses.
+
+Apply this conclusion in all $9$ coordinates. In particular the exponent of $u$ vanishes, giving
+$$e_{1-h}(1-l)-e_{2-h}(1-l)=0\qquad(h,l\in\mathbb Z_3)$$
+in the notation of Section 10. For each vertex the $3$ counts agree and sum to zero. Hence the walk is balanced. All scalar factors, including the powers of $z$, now cancel. The words for $\delta=2$ are obtained from those for $\delta=1$ by replacing $h$ by $h+1$ and inverting each letter without reversing their order. This substitution preserves free cancellation. The tests for $\delta=0$ are trivial. Thus the walk returns for arbitrary $A,B,z$ on the torus, as claimed. This argument applies to a closed walk starting at any vertex or color.
+
+\medskip
+\noindent\textit{A norm estimate.} We need to control $\|P^n\|$ by the return probability after $2n$ steps, losing only a polynomial in $n$ and $q$. We give the details because the groups vary with $q$.
+
+The group $G_L$ acts on a tree. Take as vertices the left cosets of $D_L$ and those of $S_4$, and join $gD_L$ to $gS_4$ by an edge for each coset $gD_4$. The graph is connected since the factors generate the group. A circuit without immediate reversals would give a nonempty alternating product of the above kind in $D_4$, which is impossible. The vertex stabilizers have orders $2L$ and $24$, both at most $8q$. Each of $u,v$ moves the vertex $S_4$ by at most $2$ edges, since $u$ fixes the adjacent vertex $D_L$ and $s$ fixes $S_4$.
+
+Put $H=G_L^9$ and let $o$ be the list of $9$ copies of this vertex in the product of the trees. Use the $6$ vertices and colors downstairs, each with a copy of $H$, multiplying the group coordinate on the right by the edge labels. This just gives disjoint copies of our third cover. Indeed left translations commute with the walk and every component meets the fiber over every point downstairs. The kernel of $P^n$ has the form
+$$P^n((a,x),(b,y))=f_{ab}(x^{-1}y),\qquad
+\sum_{a,b,g}|f_{ab}(g)|^2=\sum_a P^{2n}((a,1),(a,1))$$
+by translation invariance and self-adjointness. For $2n<q/4$ the last sum is at most $6\|P_\infty\|^{2n}$ by the short walk comparison.
+
+In each tree choose a direction to infinity, by fixing an infinite simple ray. From any vertex follow the unique ray eventually coinciding with it. For each pair $xo,yo$ these rays first meet at a point $w$ in each coordinate. Write $i,j$ for the lists of distances to $w$ from $xo,yo$ respectively, with $w$ now denoting the list of meeting points. Every coordinate of $i,j$ is at most $2n$ on the support of the kernel, since the meeting point lies on the path joining the $2$ vertices.
+
+Split the kernel according to $i,j$. For fixed $i,j$ we have disjoint blocks indexed by $w$, since a row determines $w$ by following its rays for distances $i$, and a column does the same with $j$. Within one block fix $g=x^{-1}y$. Then $x^{-1}w$ is forced, being the point at distances $i$ along the paths from $o$ to $go$. There are at most $(8q)^9$ choices of $x$ carrying this point to $w$, by the stabilizer bound, and $y=xg$ is determined. Thus each block has squared Hilbert-Schmidt norm at most
+$$(8q)^9\sum_{a,b,g}|f_{ab}(g)|^2\le 6(8q)^9\|P_\infty\|^{2n}$$
+when $2n<q/4$. For fixed $i,j$ take the supremum of the block norms. Summing over the at most $(2n+1)^{18}$ choices of $i,j$ now gives
+$$\|P\|^n=\|P^n\|\le (2n+1)^{18}\sqrt{6(8q)^9}\,\|P_\infty\|^n$$
+by self-adjointness. Choose $n=[q/16]$ for $q\ge16$. Taking the power $2/n$ and using the first comparison gives
+$$1\le\frac{\rho_q}{\rho_\infty}\le
+\left[6(8q)^9(2n+1)^{36}\right]^{1/n}$$
+which proves the estimate by taking logarithms.
+\end{proof}
+
+\section{Computational checks}
+
+The programs and reference outputs are available on the authors' GitHub pages and on Zenodo. Run the following programs in \texttt{code7-5-7} with Python 3.10 or later and assertions enabled. Only the first uses NumPy. Compare the outputs with the corresponding \texttt{.txt} files.
+
+The command \texttt{python3 operators.py} tests the families of Sections 2-3 at sides $2,3,4$. It checks unitarity, also after block transposition, the line conditions, commutation at different parameters and the anticommuting example. It recovers the entries from the projections and computes the sign average and the components of Section 10. The absolute tolerance is $2\cdot10^{-12}$.
+
+The command \texttt{python3 words.py} computes the fixed space dimensions in degrees one through $6$ in Theorem~\ref{angle}. The command \texttt{python3 walks.py} counts the height paths of length $12$ and evaluates the sixth moments for sides $3$ through $6$. For sides $3,4$ it also counts the losses by testing words in the cyclic examples, with and without fixed axes.
+
+Finally \texttt{python3 signs.py} checks the $9$ shifts, the determinant giving independent rotations, the $8192$ Walsh loop products and the $3$ quadratic forms in the irrational case. These last $3$ programs use exact arithmetic. Section 11 proves the asymptotics analytically.
+
+\begingroup\small
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{kesten} T. Banica, Representations of compact quantum groups and subfactors, \emph{J. Reine Angew. Math.} \textbf{509} (1999), 167-198.
+
+\bibitem{original} T. Banica, Complex Hadamard matrices with noncommutative entries, \emph{Ann. Funct. Anal.} \textbf{9} (2018), 354-368.
+
+\bibitem{families} Banica and Astra, Continuous families of complex Hadamard matrices, \href{https://zenodo.org/records/24877985}{Zenodo 24877985} (2026).
+
+\bibitem{hopf} T. Banica and J. Bichon, Hopf images and inner faithful representations, \emph{Glasg. Math. J.} \textbf{52} (2010), 677-703.
+
+\bibitem{bb} T. Banica and J. Bichon, Random walk questions for linear quantum groups, \emph{Int. Math. Res. Not. IMRN} \textbf{2015} (2015), 13406-13436.
+
+\bibitem{blowup} Banica, Codex and Fable, Spectral measure blowup for Hadamard subfactors, \href{https://hexagonmath.org/pdf/2611.00616}{Hexagon 2611.00616} (2026).
+
+\bibitem{flat} T. Banica and I. Nechita, Flat matrix models for quantum permutation groups, \emph{Adv. Appl. Math.} \textbf{83} (2017), 24-46.
+
+\bibitem{bn} T. Banica and R. Nicoara, Quantum groups and Hadamard matrices, \emph{Panamer. Math. J.} \textbf{17} (2007), 1-24.
+
+\bibitem{eigen} T. Banica and S. Pineda Montoya, Rigidity and stability of Fourier eigenarrays, \href{https://hexagonmath.org/pdf/2612.08590}{Hexagon 2612.08590} (2026).
+
+\bibitem{comm1} T. Banica and S. Pineda Montoya, Commuting families of Hadamard matrices 1: affine dimension, preprint (2026).
+
+\bibitem{coste} M. Coste, An introduction to semialgebraic geometry, Institut de Recherche Math\'ematique de Rennes (2002).
+
+\bibitem{dit} P. Di\c t\u a, Some results on the parametrization of complex Hadamard matrices, \emph{J. Phys. A} \textbf{37} (2004), 5355-5374.
+
+\bibitem{fkn} M. Farkas, J. Kaniewski and A. Nayak, Mutually unbiased measurements, Hadamard matrices, and superdense coding, \emph{IEEE Trans. Inform. Theory} \textbf{69} (2023), 3814-3824.
+
+\bibitem{folner} E. F{\o}lner, On groups with full Banach mean value, \emph{Math. Scand.} \textbf{3} (1955), 243-254.
+
+\bibitem{hatcher} A. Hatcher, Algebraic topology, Cambridge University Press (2002).
+
+\bibitem{nagisa} M. Nagisa, Single generation and rank of $C^*$-algebras, \emph{Adv. Stud. Pure Math.} \textbf{38} (2004), 135-143.
+
+\bibitem{radin} C. Radin and L. Sadun, Subgroups of $SO(3)$ associated with tilings, \emph{J. Algebra} \textbf{202} (1998), 611-633, \href{https://arxiv.org/abs/math/9601202}{arXiv:math/9601202}.
+
+\bibitem{nc} Teo and Codex, Hadamard matrices over noncommutative algebras, \href{https://zenodo.org/records/25093747}{Zenodo 25093747} (2026).
+
+\bibitem{random} Teo 2.1 and Codex 6.3, Hadamard matrices over random matrix algebras, \href{https://zenodo.org/records/25112394}{Zenodo 25112394} (2026).
+
+\bibitem{thiel} H. Thiel, The generator rank of subhomogeneous $C^*$-algebras, \emph{Canad. J. Math.} \textbf{75} (2023), 1314-1342.
+
+\bibitem{tw} H. Thiel and W. Winter, The generator problem for $\mathcal Z$-stable $C^*$-algebras, \emph{Trans. Amer. Math. Soc.} \textbf{366} (2014), 2327-2343, \href{https://arxiv.org/abs/1201.3879}{arXiv:1201.3879}.
+
+\bibitem{tits} J. Tits, Free subgroups in linear groups, \emph{J. Algebra} \textbf{20} (1972), 250-270.
+
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195-211.
+
+\bibitem{pw} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613-665.
+
+\bibitem{wor} S. L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35-76.
+
+\end{thebibliography}
+
+\endgroup
+
+\medskip
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{document}

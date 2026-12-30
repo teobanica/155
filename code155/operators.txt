@@ -1,0 +1,9 @@
+Side 2 dephased False passed.
+Side 3 dephased True passed.
+Side 4 dephased False passed.
+Side 4 dephased True passed.
+Order 9: sixth powers, commutation and recovery passed.
+Mean squared commutator on the sign grid: 1.
+scalar components [9, 9, 9, 27, 27]
+common components [9, 9, 9, 27, 27]
+Walsh components [9, 9, 9, 27, 27]
